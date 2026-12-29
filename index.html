@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f9fa">
+<title>CyberRAG · 网络安全防御知识问答</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142d37;--soft:#58717a;--line:#dce7e8;--green:#007568;--width:880px}
+body{margin:0;color:var(--ink);font:15px/1.7 system-ui,'PingFang SC','Microsoft YaHei',sans-serif;background:#f6f9fa}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 20%,#dcf4ef99,transparent 62%)}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;padding:0}button:disabled{cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #21ac9a;outline-offset:3px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.brand,#clear,.meta,.bar,summary{display:flex;align-items:center;gap:9px}
+header{background:#ffffffdb;border-bottom:1px solid var(--line);justify-content:space-between;padding:15px clamp(18px,5vw,80px)}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.6px}.brand span{color:var(--green)}.brand small{font-size:13px;letter-spacing:1px;font-weight:500;color:var(--soft);padding-left:16px;margin-left:7px;border-left:1px solid var(--line)}
+.mark{display:grid;place-items:center;background:linear-gradient(145deg,#129c87,#006559);color:white;border-radius:11px;width:36px;height:36px}.mark svg{width:24px;height:24px}
+#clear{font-size:14px;color:var(--soft);padding:6px 10px;border-radius:9px}#clear svg{width:16px}#clear:hover{background:#e8f2f1;color:var(--green)}
+main{overflow:auto;flex:1;display:flex;flex-direction:column;padding:0 20px;scrollbar-gutter:stable both-edges}
+.wrap{width:min(100%,var(--width));margin:auto}
+#welcome{text-align:center;padding:32px 0 42px}
+.radar{width:110px;height:110px;display:grid;place-items:center;margin:0 auto 14px;position:relative;border-radius:50%;background:repeating-radial-gradient(circle,#15998122 0 1px,transparent 2px 18px),conic-gradient(from 12deg,transparent 70%,#14aa9026 100%)}
+.radar:after{content:'';position:absolute;width:7px;height:7px;border-radius:50%;background:#10ae92;top:15px;right:12px;box-shadow:-82px 62px #68cbbd}
+.radar .mark{width:58px;height:58px;border-radius:19px;box-shadow:0 7px 19px #00756836,inset 0 1px #ffffff66}.radar svg{width:38px;height:38px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;letter-spacing:.02em;margin:0}h1 span{color:var(--green)}p{margin:10px 0;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}
+.cards button{text-align:left;border:1px solid var(--line);border-radius:17px;padding:20px;background:#ffffffed;box-shadow:0 4px 12px #194b5610;transition:transform .18s,border-color .18s}
+.cards button:hover{transform:translateY(-3px);border-color:#60b9ac}.cards b{display:flex;align-items:center;gap:11px;font-size:16px}.cards b:after{content:'↗';margin-left:auto;color:#779398;font-weight:400}.cards svg{padding:8px;width:37px;height:37px;border-radius:11px;color:#037a68;background:#daf6ef}.cards button:nth-child(2) svg{color:#3869bf;background:#e6efff}.cards button:last-child svg{color:#8750b5;background:#f2e9fe}.cards span{display:block;color:var(--soft);font-size:14px;margin-top:14px}
+#thread{padding:24px 0}#thread:empty{display:none}.question{background:#086e63;color:white;padding:11px 18px;width:fit-content;max-width:87%;margin:8px 0 23px auto;border-radius:18px 18px 4px 18px;white-space:pre-wrap}
+#thread,summary{overflow-wrap:anywhere}.reply{border:1px solid var(--line);border-radius:5px 18px 18px;background:white;padding:19px 22px;margin-bottom:30px}.meta{font-weight:700;font-size:14px;color:var(--green)}.meta small{font-weight:400;background:#eff6f5;padding:1px 8px;border-radius:6px;color:var(--soft)}.answer{white-space:pre-wrap;line-height:1.95;margin:12px 0}
+.ref{font-size:13px;color:var(--green);background:#e2f6f0;padding:0 5px;border-radius:5px;margin:0 2px;font-weight:600}.ref:hover{text-decoration:underline}details{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}summary{cursor:pointer;color:var(--ink);padding:11px 0;font-weight:600}summary:before{content:'+';color:var(--green)}details[open]>summary:before{content:'−'}details p{white-space:pre-wrap;margin:0 0 10px}details small{display:block;margin-bottom:10px}.pending{color:var(--soft)}.error{color:#a43624}.error button{text-decoration:underline;margin-left:12px}
+footer{padding:10px 20px max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#f6f9fa 40%)}form{background:white;padding:15px 16px 12px;border-radius:21px;border:1px solid #c7dcda;box-shadow:0 8px 26px #143d4710}form:focus-within{border-color:#169c8a;box-shadow:0 0 0 3px #169c8a14}textarea{display:block;width:100%;outline:none;border:none;resize:none;font-size:16px;line-height:25px;padding:2px;max-height:min(160px,27dvh);background:none}textarea::placeholder{color:#708890}.bar{justify-content:space-between;margin-top:9px;font-size:12px;color:var(--soft)}#send{display:grid;place-items:center;background:var(--green);color:white;border-radius:12px;width:40px;height:40px}#send:disabled{background:#dceae8;color:#628780}footer p{text-align:center;font-size:12px;margin:10px 0 0}
+@media(max-width:680px){header{padding:10px 14px}.brand small,.keys{display:none}main{padding:0 14px;scrollbar-gutter:auto}#welcome{padding:18px 0}.radar{zoom:.75}#welcome p{font-size:13px}.cards{grid-template-columns:1fr;gap:9px;margin-top:20px}.cards button{padding:11px 14px;border-radius:13px}.cards b{font-size:14px}.cards svg{width:29px;height:29px;padding:5px}.cards span{margin:3px 0 0 40px;font-size:13px}.reply{padding:14px}footer{padding:6px 12px max(9px,env(safe-area-inset-bottom))}form{padding:10px 12px}.bar{margin-top:4px}#send{height:36px;width:36px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 5.5 4.8 9.3 8.5 11 3.7-1.7 8.5-5.5 8.5-11V5.5Z"/><path d="m8.5 11.8 2.3 2.3 4.9-5"/></symbol></svg>
+<div id="app">
+<header><div class="brand"><div class="mark"><svg aria-hidden="true"><use href="#shield"/></svg></div><div>Cyber<span>RAG</span></div><small>防御知识库</small></div>
+<button id="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>清空对话</button></header>
+<main>
+<section class="wrap" id="welcome">
+<div class="radar" aria-hidden="true"><div class="mark"><svg><use href="#shield"/></svg></div></div>
+<h1>网络安全<span>防御知识问答</span></h1>
+<p>用日常语言提问，点击回答中的引用编号查阅原文。</p>
+<div class="cards">
+<button><b><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="10" cy="6" rx="7" ry="3"/><path d="M3 6v12c0 2 4 3 7 3M3 12c0 2 4 3 7 3M17 6v4m-3 5a4.5 4.5 0 1 1 0 5m0-8v4h4"/></svg>备份恢复</b><span>如何验证备份数据能否成功恢复？</span></button>
+<button><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 21H4V3h13v6M8 8h5m-5 4h2m9 7 3 3"/><circle cx="16" cy="16" r="4"/></svg>日志审计</b><span>排查异常登录时，应重点查看哪些日志字段？</span></button>
+<button><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>数据分级</b><span>如何按敏感程度对企业数据进行分级？</span></button>
+</div></section>
+<section class="wrap" id="thread" role="log" aria-label="问答记录"></section>
+</main>
+<footer><div class="wrap"><form><textarea rows="1" aria-label="输入问题" placeholder="输入你的安全防御问题…"></textarea>
+<div class="bar"><span id="count">新对话</span><span class="keys">Enter 发送 · Shift + Enter 换行</span><button id="send" disabled aria-label="发送问题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" stroke-width="2.3"/></svg></button></div></form>
+<p>请勿输入密码、密钥或未脱敏的日志。重要操作请核对来源。</p></div></footer>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const main=$('main'), welcome=$('#welcome'), thread=$('#thread'), input=$('textarea'), form=$('form');
+const turns=[];
+let active=null;
+function node(tag,cls,text){
+  const el=document.createElement(tag);
+  if(cls) el.className=cls;
+  if(text!=null) el.textContent=String(text);
+  return el;
+}
+function refresh(){
+  input.style.height='auto';
+  input.style.height=input.scrollHeight+'px';
+  $('#send').disabled=!!active || !input.value.trim();
+  $('#count').textContent=active?'正在检索…':turns.length?`已完成 ${turns.length/2} 轮对话`:'新对话';
+  input.placeholder=turns.length?'继续追问…':'输入你的安全防御问题…';
+}
+function render({answer,sources,mode}){
+  if(typeof answer!=='string'||!answer.trim()||!Array.isArray(sources)) throw Error();
+  const box=node('article','reply'), label=node('div','meta','CyberRAG');
+  if(mode) label.append(node('small','',mode));
+  const body=node('div','answer');
+  box.append(label,body);
+  const evidence=sources.map((s,i)=>{
+    const item=node('details');
+    const score=Number.isFinite(s.score)?` · 相关度 ${s.score.toFixed(3)}`:'';
+    item.append(node('summary','',`[${i+1}] ${s.title||'参考资料'}`),node('p','',s.text),node('small','',`${s.source||'知识库'}${score}`));
+    box.append(item);
+    return item;
+  });
+  // Only numbered citations become controls. All response text stays plain text.
+  let start=0;
+  for(const match of answer.matchAll(/\[([1-9]\d*)\]/g)){
+    const item=evidence[Number(match[1])-1];
+    if(!item) continue;
+    body.append(answer.slice(start,match.index));
+    const ref=node('button','ref',match[0]);
+    ref.setAttribute('aria-label',`查看证据 ${match[1]}`);
+    ref.onclick=()=>{item.open=true;item.firstElementChild.focus({preventScroll:true});item.scrollIntoView({block:'nearest'});};
+    body.append(ref);
+    start=match.index+match[0].length;
+  }
+  body.append(answer.slice(start));
+  return box;
+}
+async function ask(question){
+  if(active||!question) return;
+  const request=new AbortController();
+  active=request;
+  welcome.hidden=true;
+  input.value='';refresh();
+  const pending=node('div','reply pending','正在检索防御知识库…');
+  thread.append(node('div','question',question),pending);
+  main.scrollTop=main.scrollHeight;
+  const timer=setTimeout(()=>request.abort(),90000);
+  let message='无法连接服务，请检查网络后重试。';
+  try{
+    const response=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,history:turns}),signal:request.signal});
+    if(!response.ok){message=`请求失败（HTTP ${response.status}），请稍后重试。`;throw Error();}
+    message='服务返回的内容不完整，请重试。';
+    const data=await response.json();
+    if(active!==request) return;
+    const reply=render(data);
+    turns.push({role:'user',content:question},{role:'assistant',content:data.answer});
+    pending.replaceWith(reply);
+    reply.scrollIntoView({block:'nearest'});
+  }catch(err){
+    if(active!==request) return;
+    pending.className='reply error';
+    pending.textContent=request.signal.aborted?'请求超时，请稍后重试。':message;
+    const restore=node('button','','重新编辑');
+    restore.onclick=()=>{if(input.value.trim()&&!confirm('替换输入框中的内容？'))return;input.value=question;refresh();input.focus();};
+    pending.append(restore);
+  }finally{
+    clearTimeout(timer);
+    if(active===request){active=null;refresh();}
+  }
+}
+form.onsubmit=e=>{e.preventDefault();ask(input.value.trim());};
+input.oninput=refresh;
+input.onkeydown=e=>{
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&matchMedia('(pointer:fine)').matches){e.preventDefault();form.requestSubmit();}
+};
+for(const card of document.querySelectorAll('.cards button')) card.onclick=()=>ask(card.querySelector('span').textContent);
+$('#clear').onclick=()=>{
+  if((thread.childElementCount||input.value)&&!confirm('清空本次对话和输入内容？')) return;
+  active?.abort();active=null;turns.length=0;
+  thread.replaceChildren();welcome.hidden=false;input.value='';refresh();main.scrollTop=0;
+};
+refresh();
+</script>
+</body>
+</html>

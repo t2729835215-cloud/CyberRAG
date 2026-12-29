@@ -1,0 +1,42 @@
+{
+  "all": {
+    "n": 188,
+    "accuracy": 0.4148936170212766,
+    "citation_f1": 0.5555555555555556,
+    "wrong_source": 0.07894736842105263,
+    "refusal": 0.5957446808510638,
+    "generated": 16
+  },
+  "control": {
+    "n": 40,
+    "accuracy": 1.0,
+    "citation_f1": 1.0,
+    "wrong_source": 0.0,
+    "refusal": 0.0,
+    "generated": 2
+  },
+  "policy": {
+    "n": 120,
+    "accuracy": 0.18333333333333332,
+    "citation_f1": 0.30344827586206896,
+    "wrong_source": 0.12,
+    "refusal": 0.7916666666666666,
+    "generated": 5
+  },
+  "general": {
+    "n": 16,
+    "accuracy": 0.3125,
+    "citation_f1": 0.6153846153846154,
+    "wrong_source": 0.2,
+    "refusal": 0.375,
+    "generated": 8
+  },
+  "outside": {
+    "n": 12,
+    "accuracy": 0.9166666666666666,
+    "citation_f1": 0.0,
+    "wrong_source": 1.0,
+    "refusal": 0.9166666666666666,
+    "generated": 1
+  }
+}

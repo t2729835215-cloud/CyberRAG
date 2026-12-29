@@ -1,0 +1,42 @@
+# CyberRAG｜中文网络安全防御问答
+
+课程方向 01 NLP。围绕备份恢复、数据分级流转、日志留存、权限复核、终端更新，把**教学模拟制度**与**通用防御科普**分开检索。数据和推理都留在本机，不需要云端 API Key。模拟制度中的数字不能作为合规依据。
+
+![本地首页](demo.png)
+
+## Windows x64 复现
+
+建议 Python 3.10.9，至少 4 GB 可用内存，2 GB 可用磁盘，含 `curl.exe`。第一次安装需联网访问 PyPI、GitHub 和 Hugging Face。以下在项目目录用 cmd 执行：
+
+```bat
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python make_data.py
+python indexer.py
+python -S setup_model.py
+python run.py
+```
+
+打开 [Web Demo](http://127.0.0.1:8765) 或 [接口文档](http://127.0.0.1:8765/docs)。已有环境的电脑可双击 `start.bat`。退出在命令窗口按 Ctrl+C。模型服务仅监听 `127.0.0.1:18089`，单并发；不要直接暴露到公网。离线无权重时 `python run.py --offline` 不自动启动模型，若模型端口没有服务则只摘录原文。端口冲突时先关掉上一次启动的程序。
+
+模型为[官方 Qwen3-0.6B-GGUF Q8_0](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF)，运行器为 [llama.cpp b6500](https://github.com/ggml-org/llama.cpp/releases/tag/b6500) CPU 版，下载后校验 SHA-256。首次下载不等于训练。本实验使用冻结模型、无微调，不需要训练脚本；`indexer.py` 拟合 IDF 并持久化稀疏向量。`runtime/` 与可重建的 `data/` 不进 Git。更改语料后必须重新生成和建索引。
+
+## 怎样演示
+
+1. 提问“什么是多因素认证？”，追问“那密码和安全问题算吗？”，点击 `[1]` 比较原文。清空对话后本页历史清除。
+2. 提问“模拟内规：订单库、核心交易、本地快照、演练通过，怎么处理？”，再删掉一个条件观察拒答。模拟数值来自本项目规则表，引用网址只说明框架背景。
+3. 提问“明天上海会下雨吗？”验证域外拒答。检索分是排序值，不是正确概率。不要输入真实个人信息、生产日志或密钥。
+
+## 复现实验
+
+先停止 Demo，在已激活的环境依次运行 `python evaluate.py` 和 `python evaluate_v2.py`，不要同时运行。前者比较基线和 V1，后者运行默认网页版本 V2 并对三版执行规则审计，新增 `results/v2.jsonl`、`v2.json`、`follow-v2.json` 和 `audit*.json`。首轮会启动独立模型进程，先检查接口、多轮和长提示词分词长度，再运行两版各 188 题。输出 `results/smoke.json`、`predictions.jsonl`、`metrics.json` 和 `comparison.svg`。长提示词只验证构造与分词，不代表通过长距离推理准确性测试。`python audit.py` 可单独重做基线和 V1 审计。CPU 型号会影响耗时及个别生成结果。
+
+- `make_data.py`：固定种子，生成 5,420 条文档和 148 道问答。`evaluate.py` 另构造 40 道不同 ID 的条件齐全对照题。
+- `indexer.py`：NFKC 清理、去重、滑窗切块、字符 2/3-gram 和英文词、TF-IDF 归一化、SciPy 稀疏向量库。
+- `rag.py`：向量检索、词汇归一、分区和条件匹配、追问改写、证据提示、生成与回退。模型回答并非一定正确，尤其要核对条件与否定词。
+- `app.py` 与 `index.html`：FastAPI 和无外部依赖的中文对话界面。`POST /ask` 示例：`{"question":"什么是最小权限？","history":[]}`。历史只应含之前轮次的 `role` 和 `content`。
+
+## 提交
+
+实验报告：[sz2615026-唐钰林-01-NLP.md](sz2615026-唐钰林-01-NLP.md)。复制项目到课程仓库个人提交目录，按课程仓库当前 PR 模板填写，标题 `[作业01-NLP] sz2615026 唐钰林 - 领域特定RAG问答系统`。本地地址仅适用于运行程序的电脑，不能当作公共演示链接。

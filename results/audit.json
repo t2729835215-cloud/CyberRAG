@@ -1,0 +1,20 @@
+{
+  "stats": {
+    "base": {
+      "total": 188,
+      "generated": 178,
+      "fallback": 4,
+      "true_refusal": 6,
+      "rule_hallucination_proxy": 0.0
+    },
+    "improved": {
+      "total": 188,
+      "generated": 55,
+      "fallback": 2,
+      "false_refusal": 120,
+      "true_refusal": 11,
+      "rule_hallucination_proxy": 0.0
+    }
+  },
+  "flagged": []
+}

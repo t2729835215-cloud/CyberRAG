@@ -1,0 +1,13 @@
+{
+  "stats": {
+    "v2": {
+      "total": 188,
+      "fallback": 60,
+      "generated": 16,
+      "false_refusal": 101,
+      "true_refusal": 11,
+      "rule_hallucination_proxy": 0.0
+    }
+  },
+  "flagged": []
+}

@@ -1,0 +1,82 @@
+{
+  "base-all": {
+    "n": 188,
+    "accuracy": 0.06382978723404255,
+    "citation_f1": 0.5865921787709497,
+    "wrong_source": 0.4230769230769231,
+    "refusal": 0.03191489361702127,
+    "generated": 178
+  },
+  "base-control": {
+    "n": 40,
+    "accuracy": 0.05,
+    "citation_f1": 1.0,
+    "wrong_source": 0.0,
+    "refusal": 0.0,
+    "generated": 38
+  },
+  "base-policy": {
+    "n": 120,
+    "accuracy": 0.008333333333333333,
+    "citation_f1": 0.4583333333333333,
+    "wrong_source": 0.5416666666666666,
+    "refusal": 0.0,
+    "generated": 119
+  },
+  "base-general": {
+    "n": 16,
+    "accuracy": 0.1875,
+    "citation_f1": 0.625,
+    "wrong_source": 0.375,
+    "refusal": 0.0,
+    "generated": 16
+  },
+  "base-outside": {
+    "n": 12,
+    "accuracy": 0.5,
+    "citation_f1": 0.0,
+    "wrong_source": 1.0,
+    "refusal": 0.5,
+    "generated": 5
+  },
+  "improved-all": {
+    "n": 188,
+    "accuracy": 0.0797872340425532,
+    "citation_f1": 0.463519313304721,
+    "wrong_source": 0.05263157894736842,
+    "refusal": 0.6968085106382979,
+    "generated": 55
+  },
+  "improved-control": {
+    "n": 40,
+    "accuracy": 0.05,
+    "citation_f1": 1.0,
+    "wrong_source": 0.0,
+    "refusal": 0.0,
+    "generated": 38
+  },
+  "improved-policy": {
+    "n": 120,
+    "accuracy": 0.0,
+    "citation_f1": 0.09523809523809523,
+    "wrong_source": 0.0,
+    "refusal": 0.95,
+    "generated": 6
+  },
+  "improved-general": {
+    "n": 16,
+    "accuracy": 0.125,
+    "citation_f1": 0.6153846153846154,
+    "wrong_source": 0.2,
+    "refusal": 0.375,
+    "generated": 10
+  },
+  "improved-outside": {
+    "n": 12,
+    "accuracy": 0.9166666666666666,
+    "citation_f1": 0.0,
+    "wrong_source": 1.0,
+    "refusal": 0.9166666666666666,
+    "generated": 1
+  }
+}
