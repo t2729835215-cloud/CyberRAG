@@ -3,6 +3,7 @@ import json
 import re
 import sys
 from indexer import ROOT, clean, np, terms
+from states import states
 from make_data import ASK, POLICIES
 from rag import Search, query_for, post, prompt_for
 import requests
@@ -50,7 +51,8 @@ FIELDS = [('业务对象','业务类型','副本类型','校验或演练状态')
 
 
 class Hybrid:
-    def __init__(self):
+    def __init__(self, flexible=True):
+        self.flexible = flexible
         self.base = Search()
         self.by_id = {d['id']:d for d in self.base.rows}
         self.faq = [d for d in self.base.rows if not d['id'].startswith('P')]
@@ -77,6 +79,8 @@ class Hybrid:
                 # Ignore e.g. 个人信息 nested within 敏感个人信息.
                 choices={idx for word,idx in hits if not any(word!=w and word in w for w,_ in hits)}
                 found.append(choices)
+            if self.flexible and sum(bool(c) for c in found[:3])>=2:
+                found[3]=states(num,q,found[3])
             strength=sum(bool(c) for c in found)
             if strength>=2 or (('模拟' in q or '内规' in q) and (topic in q or alias in q or strength)):
                 candidates.append((strength,num,found))
