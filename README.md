@@ -2,7 +2,15 @@
 
 课程方向 01 NLP。围绕备份恢复、数据分级流转、日志留存、权限复核、终端更新，把**教学模拟制度**与**通用防御科普**分开检索。数据和推理都留在本机，不需要云端 API Key。模拟制度中的数字不能作为合规依据。
 
-![本地首页](demo-v5.png)
+![本地首页](demo-v6.png)
+
+## V6：公共科普检索模式
+
+输入框下方可切换：**标准**（默认，70 篇，先召回后重排）、**快速**（同样 70 篇，V5 检索）、**扩展**（95 篇，含 `resources/learn.jsonl` 新增的 25 篇）。篇数只计算科普，另有三种模式共用的 5,400 条模拟制度。首页推荐列表只收录直接附官方链接的 50 或 75 篇。切换不影响个人文档。`POST /ask` 和 `GET /library` 支持 `profile=standard|fast|expanded`，前者用 JSON 字段，后者用查询参数。
+
+新电脑请运行下方安装命令，包括 `python setup_v6.py`，下载并校验 [BGE-Reranker-base ONNX 量化版](https://huggingface.co/Xenova/bge-reranker-base)，约 296 MB。未安装重排器时 `start.bat` 不自动下载它，网页只提供快速模式。V6 先按语义与字词分数取前 6 篇，补入三个分项各自的首选，去重后最多 9 篇。重排分数不是事实正确概率。
+
+复现实验：先装好 `python setup_v5.py` 的 4B 配置、BGE 向量模型与重排模型，停止 Web 服务，再运行 `python evaluate_faq.py`。实验不需要外部 API。48 道新题中，快速、标准、扩展分别严格正确 37、41、40 道，中位耗时分别 296、820、829 毫秒。见报告第 9 节和 `results/faq-comparison.json`、`results/faq-comparison.jsonl`。另 16 道用于调参的题目见 `results/faq-dev.jsonl`，不能与独立题合并计分。
 
 ## V5：本地文档与会话管理
 
@@ -16,7 +24,7 @@
 首页 `/library` 包含 50 条可按分类及标题搜索的推荐题，来自 `resources/defense.jsonl` 和 `resources/guide.jsonl`。所有推荐题均附官方来源；50 个标题精确匹配检查只验证入口映射。加上原有 5,420 条，共 5,470 条。制度查询请先试“模拟内规：订单库、核心交易，能否恢复？”，再点“本地快照”“校验失败”。条件冲突时可点选一个状态或输入“更正为……”；不同场景建议先清空对话。
 
 - `python evaluate_dialogues.py`：重现 30 组制度对话的冻结 V3.1/V4 对比，不调用生成模型。V4 全程正确 24/30，V3.1 为 15/30。`results/dialogues.jsonl` 有完整轨迹。测试后增加的权限冲突修补在比较时关闭。
-- `python check_web.py`：检查 50 条标题、三轮补答与冲突回归；如安装了标准路径的 Windows Chrome，会用隔离配置重建桌面和 [390 像素窄屏截图](demo-v5-narrow.png)。模拟视口不是手机真机。
+- `python check_web.py`：检查 50 条标题、三轮补答与冲突回归；如安装了标准路径的 Windows Chrome，会用隔离配置重建桌面和 [390 像素窄屏截图](demo-v6-narrow.png)。模拟视口不是手机真机。
 - `dialogue.py` 包含 V4 的字段识别与多轮逻辑。首轮推荐题可用 `GET /library` 获取，`POST /ask` 的 `suggestions` 为可点击补充条件，`missing` 下标 0–3 对应各类制度的四项要求。
 
 ## V3.1（历史版本）：日常防护与制度追问
@@ -41,6 +49,7 @@ python make_data.py
 python indexer.py
 python -S setup_model.py
 python -S setup_bge.py
+python setup_v6.py
 python run.py
 ```
 

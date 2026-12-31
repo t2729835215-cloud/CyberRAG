@@ -11,10 +11,14 @@ from indexer import ROOT
 
 def main():
     client=TestClient(app)
-    cards=client.get('/library').json()
-    assert len(cards)==len(set(x['title'] for x in cards))==50
-    for item in cards:
-        assert engine.answer(item['title'],llm=False)['sources'][0]['id']==item['id']
+    for profile,count in [('fast',50),('standard',50),('expanded',75)]:
+        if profile=='expanded' and not client.get('/runtime').json()['reranker']:
+            continue
+        cards=client.get('/library',params={'profile':profile}).json()
+        assert len(cards)==len(set(x['title'] for x in cards))==count
+        for item in cards:
+            import app as web
+            assert web.profile_engine(profile).answer(item['title'],llm=False)['sources'][0]['id']==item['id']
     history=[]
     for q in ['模拟内规：订单库，核心交易，能否恢复？','本地快照','校验失败']:
         r=client.post('/ask',json=dict(question=q,history=history)).json()
@@ -25,7 +29,7 @@ def main():
         history.extend([dict(role='user',content=q),dict(role='assistant',content=r['answer'])])
     conflict=engine.answer('模拟内规：临时访客、只读权限、财务平台，复核过关和权限超出了批准范围。',llm=False)
     assert not conflict['sources'] and conflict['missing']==[3]
-    print('50 title routes, three-turn FastAPI flow and conflict regression passed.')
+    print('Title routes, three-turn FastAPI flow and conflict regression passed.')
     chrome=Path('C:/Program Files/Google/Chrome/Application/chrome.exe')
     if not chrome.is_file():
         print('Chrome missing; skipped screenshots.')
@@ -65,9 +69,9 @@ def main():
                 finally:
                     proc.terminate()
                     proc.wait(timeout=8)
-            for size,output in [('1400,950','demo-v5.png'),('390,844','demo-v5-narrow.png')]:
+            for size,output in [('1400,950','demo-v6.png'),('390,844','demo-v6-narrow.png')]:
                 with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
-                    subprocess.run([str(chrome),'--headless','--disable-gpu','--disable-extensions','--no-first-run','--user-data-dir='+folder,'--window-size='+size,'--virtual-time-budget=3000','--screenshot='+str(ROOT/output),url+('/_narrow_preview' if output=='demo-v5-narrow.png' else '')],check=True,timeout=25)
+                    subprocess.run([str(chrome),'--headless','--disable-gpu','--disable-extensions','--no-first-run','--user-data-dir='+folder,'--window-size='+size,'--virtual-time-budget=3000','--screenshot='+str(ROOT/output),url+('/_narrow_preview' if output=='demo-v6-narrow.png' else '')],check=True,timeout=25)
                 assert (ROOT/output).stat().st_size>10000
         finally:
             server.should_exit=True

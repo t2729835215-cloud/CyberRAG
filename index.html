@@ -41,12 +41,13 @@ footer{padding:10px 20px max(14px,env(safe-area-inset-bottom));background:linear
 #documentNote{text-align:center;overflow-wrap:anywhere;padding:20px 0}#documentNote h2{color:var(--green)}#attach{font-size:13px}.bar{flex-wrap:wrap}#count{margin-right:auto}
 dialog{width:min(92%,420px);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px}dialog::backdrop{background:#142d3755}dialog h2{margin:0 0 14px;font-size:19px}dialog button:last-child{float:right}input[type=checkbox]{accent-color:var(--green)}
 @media(max-width:680px){.tools{flex-wrap:wrap;gap:4px;padding:6px 12px}.tools select{flex-basis:calc(100% - 100px)}.tools button{padding:5px 8px}#clear{margin-right:auto}#runtime{white-space:normal;overflow-wrap:anywhere;line-height:1.4;max-height:none;text-align:right}.brand{font-size:17px}.bar{gap:5px}#count{font-size:11px}}
+#profile{font:inherit;font-size:13px;background:#effaf7;border:1px solid #abd5cc;border-radius:10px;padding:7px;color:var(--green);max-width:130px}#profile[hidden]{display:none}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 5.5 4.8 9.3 8.5 11 3.7-1.7 8.5-5.5 8.5-11V5.5Z"/><path d="m8.5 11.8 2.3 2.3 4.9-5"/></symbol></svg>
 <div id="app">
-<header><div class="brand"><div class="mark"><svg aria-hidden="true"><use href="#shield"/></svg></div><div>Cyber<span>RAG</span> V5</div><small>防御知识库</small></div>
+<header><div class="brand"><div class="mark"><svg aria-hidden="true"><use href="#shield"/></svg></div><div>Cyber<span>RAG</span> V6</div><small>防御知识库</small></div>
 <span id="runtime">正在读取运行信息…</span></header>
 <nav class="tools" aria-label="会话管理"><button id="new">＋ 新建会话</button><select id="sessions" aria-label="切换会话"></select><button id="rename">改名</button><button id="remove">删除</button>
 <button id="clear">清空对话</button><button id="privacy" aria-haspopup="dialog">仅内存</button></nav>
@@ -74,7 +75,7 @@ dialog{width:min(92%,420px);color:var(--ink);border:1px solid var(--line);border
 <section class="wrap" id="thread" role="log" aria-label="问答记录"></section>
 </main>
 <footer><div class="wrap"><p id="filename" style="overflow-wrap:anywhere;max-height:4em;overflow:auto;margin:0" hidden></p><input type="file" id="file" accept=".txt,.md,.pdf" hidden><form autocomplete="off"><textarea rows="1" aria-label="输入问题" placeholder="输入你的安全防御问题…"></textarea>
-<div class="bar"><button type="button" id="attach" title="选择 TXT、MD 或 PDF（≤2 MiB），新开独立会话">文档问答</button><span id="count">新对话</span><span class="keys">Enter 发送 · Shift + Enter 换行</span><button id="send" disabled aria-label="发送问题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" stroke-width="2.3"/></svg></button></div></form>
+<div class="bar"><button type="button" id="attach" title="选择 TXT、MD 或 PDF（≤2 MiB），新开独立会话">文档问答</button><select id="profile" aria-label="公共知识检索模式" title="标准：70 篇科普重排；快速：跳过重排；扩展库：95 篇科普重排"><option value="standard">标准 · 70 篇</option><option value="fast">快速 · 70 篇</option><option value="expanded">扩展 · 95 篇</option></select><span id="count">新对话</span><span class="keys">Enter 发送 · Shift + Enter 换行</span><button id="send" disabled aria-label="发送问题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" stroke-width="2.3"/></svg></button></div></form>
 <p>TXT / MD / PDF ≤ 2 MiB · 选文件新开会话，仅内存使用。请勿输入密码或密钥。</p></div></footer>
 </div>
 <script>
@@ -111,6 +112,7 @@ function display(s){
   updatePicker();thread.replaceChildren();
   welcome.hidden=!!s.doc||!!s.records.length;
   $('#documentNote').hidden=!s.doc||!!s.records.length;
+  $('#profile').hidden=!!s.doc;
   $('#filename').hidden=!s.doc;
   $('#filename').textContent=s.doc?`仅内存 · ${s.doc.name}`:'';
   for(const [i,{question,result}] of s.records.entries()){
@@ -135,6 +137,7 @@ function node(tag,cls,text){
 function refresh(){
   input.style.height='auto';
   input.style.height=input.scrollHeight+'px';
+  $('#profile').disabled=!!active;
   $('#send').disabled=!!active || !input.value.trim();
   const rounds=current.records.length;
   $('#count').textContent=active?'正在检索…':rounds?`已完成 ${rounds} 轮对话`:'新对话';
@@ -162,7 +165,7 @@ function render({answer,sources,mode,suggestions}){
   box.append(label,body);
   const evidence=sources.map((s,i)=>{
     const item=node('details');
-    const score=Number.isFinite(s.score)?` · 相关度 ${s.score.toFixed(3)}`:'';
+    const score=Number.isFinite(s.score)?` · ${s.method?`${s.method}（${s.candidates} 篇候选）`:'相关度'} ${s.score.toFixed(3)}`:'';
     const credit=node('small','','来源：');
     if(current.doc){
       const line=s.line_start??s.start_line??s.line;
@@ -214,7 +217,7 @@ async function ask(question){
   const timer=setTimeout(()=>request.abort(),90000);
   let message='无法连接服务，请检查网络后重试。';
   try{
-    const payload={question,history:historyFor(current)};
+    const payload={question,history:historyFor(current),profile:$('#profile').value};
     if(current.doc)payload.document=current.doc;
     const response=await fetch('/ask',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:request.signal});
     if(!response.ok){
@@ -274,14 +277,21 @@ function showQuestions(){
 }
 category.onchange=search.oninput=()=>{page=0;showQuestions();};
 more.onclick=()=>{page++;showQuestions();};
-fetch('/library').then(r=>r.ok?r.json():null).then(rows=>{
-  if(!Array.isArray(rows))return;
+async function loadLibrary(){
+  const mode=$('#profile').value;
+  category.replaceChildren(new Option('全部分类',''));
+  search.value='';page=0;library=[];showQuestions();
+  $('.browse').hidden=true;
+  const rows=await fetch('/library?profile='+mode).then(r=>r.ok?r.json():null).catch(()=>null);
+  if(mode!==$('#profile').value||!Array.isArray(rows))return;
   library=rows.filter(q=>typeof q?.title==='string'&&q.title.trim()&&typeof q.category==='string'&&q.category.trim());
   if(!library.length)return;
   for(const name of new Set(library.map(q=>q.category))) category.add(new Option(name,name));
   $('.browse').hidden=false;
   showQuestions();
-}).catch(()=>{/* Keep the three built-in questions available offline. */});
+}
+$('#profile').onchange=loadLibrary;
+loadLibrary();
 $('#clear').onclick=()=>{
   if((thread.childElementCount||input.value)&&!confirm('清空本次对话和输入内容？文档会保留至删除会话。'))return;
   current.records=[];input.value='';display(current);if(!current.doc&&save.checked)persist();
@@ -322,6 +332,9 @@ fileInput.onchange=()=>{
 };
 fetch('/runtime').then(r=>r.ok?r.json():null).then(info=>{
   if(typeof info?.model!=='string'||typeof info.backend!=='string')throw Error();
+  if(!info.reranker){
+    $('#profile').replaceChildren(new Option('快速 · 本地','fast'));loadLibrary();
+  }
   const full=`模型 ${info.model} · 后端 ${info.backend}`;
   $('#runtime').textContent=matchMedia('(max-width:680px)').matches?`${info.model.split(' ')[0]} · ${info.backend.split(' (')[0]}`:full;
   $('#runtime').title=full;
