@@ -51,14 +51,15 @@ FIELDS = [('业务对象','业务类型','副本类型','校验或演练状态')
 
 
 class Hybrid:
-    def __init__(self, flexible=True):
+    def __init__(self, flexible=True, extra_files=()):
         self.flexible = flexible
         self.base = Search()
         self.by_id = {d['id']:d for d in self.base.rows}
         self.faq = [d for d in self.base.rows if not d['id'].startswith('P')]
-        extra=ROOT/'resources'/'defense.jsonl'
-        if extra.exists():
-            self.faq.extend(json.loads(line) for line in extra.read_text(encoding='utf-8').splitlines() if line.strip())
+        for name in ('defense.jsonl',*extra_files):
+            extra=ROOT/'resources'/name
+            if extra.exists():
+                self.faq.extend(json.loads(line) for line in extra.read_text(encoding='utf-8').splitlines() if line.strip())
         self.encoder=Encoder()
         self.lex = list(dictionaries())
         self.keywords = [set(terms(d['title']+' '+d['text'])) for d in self.faq]

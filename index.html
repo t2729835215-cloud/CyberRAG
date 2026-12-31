@@ -32,6 +32,8 @@ h1{font-size:clamp(25px,4vw,38px);line-height:1.4;letter-spacing:.02em;margin:0}
 .ref{font-size:13px;color:var(--green);background:#e2f6f0;padding:0 5px;border-radius:5px;margin:0 2px;font-weight:600}.ref:hover{text-decoration:underline}details{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}summary{cursor:pointer;color:var(--ink);padding:11px 0;font-weight:600}summary:before{content:'+';color:var(--green)}details[open]>summary:before{content:'−'}details p{white-space:pre-wrap;margin:0 0 10px}details small{display:block;margin-bottom:10px}.pending{color:var(--soft)}.error{color:#a43624}.error button{text-decoration:underline;margin-left:12px}
 footer{padding:10px 20px max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#f6f9fa 40%)}form{background:white;padding:15px 16px 12px;border-radius:21px;border:1px solid #c7dcda;box-shadow:0 8px 26px #143d4710}form:focus-within{border-color:#169c8a;box-shadow:0 0 0 3px #169c8a14}textarea{display:block;width:100%;outline:none;border:none;resize:none;font-size:16px;line-height:25px;padding:2px;max-height:min(160px,27dvh);background:none}textarea::placeholder{color:#708890}.bar{justify-content:space-between;margin-top:9px;font-size:12px;color:var(--soft)}#send{display:grid;place-items:center;background:var(--green);color:white;border-radius:12px;width:40px;height:40px}#send:disabled{background:#dceae8;color:#628780}footer p{text-align:center;font-size:12px;margin:10px 0 0}
 @media(max-width:680px){header{padding:10px 14px}.brand small,.keys{display:none}main{padding:0 14px;scrollbar-gutter:auto}#welcome{padding:18px 0}.radar{zoom:.75}#welcome p{font-size:13px}.cards{grid-template-columns:1fr;gap:9px;margin-top:20px}.cards button{padding:11px 14px;border-radius:13px}.cards b{font-size:14px}.cards svg{width:29px;height:29px;padding:5px}.cards span{margin:3px 0 0 40px;font-size:13px}.reply{padding:14px}footer{padding:6px 12px max(9px,env(safe-area-inset-bottom))}form{padding:10px 12px}.bar{margin-top:4px}#send{height:36px;width:36px}}
+.browse{display:flex;align-items:center;gap:9px;margin:24px auto 0;max-width:620px;font-size:14px}.browse input,.browse select{background:white;color:inherit;border:1px solid #c7dcda;border-radius:11px;font:inherit;padding:8px;min-width:0;height:42px;outline-color:var(--green)}.browse input{flex:1}.browse select{max-width:38%}.browse:not([hidden])+.cards{margin-top:16px}.browse[hidden]{display:none}#more,.reply a{color:var(--green)}#more:disabled{color:var(--soft);opacity:.65}.cards button{overflow-wrap:anywhere;min-width:0}.cards button[hidden]{display:none}.cards b{font-weight:600}.meta,.suggestions{flex-wrap:wrap}.suggestions{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}.suggestions strong{width:100%}.suggestions button{border:1px solid #a8dcd4;border-radius:12px;background:#effaf7;color:var(--green);text-align:left;padding:7px 12px;max-width:100%}.suggestions button:hover{background:#daf6ef}
+@media(max-width:680px){.browse{gap:6px;margin-top:15px;flex-wrap:wrap}.browse input{order:-1;flex:1 0 100%;font-size:16px}.browse select{max-width:72%;margin-right:auto}.browse:not([hidden])+.cards{margin-top:10px}#more{padding:8px 2px}.radar{display:none}.wrap{min-width:0}}
 </style>
 </head>
 <body>
@@ -44,11 +46,16 @@ footer{padding:10px 20px max(14px,env(safe-area-inset-bottom));background:linear
 <div class="radar" aria-hidden="true"><div class="mark"><svg><use href="#shield"/></svg></div></div>
 <h1>网络安全<span>防御知识问答</span></h1>
 <p>用日常语言提问，点击回答中的引用编号查阅原文。</p>
-<div class="cards">
+<div class="browse" hidden>
+<select id="category" aria-label="按分类浏览"><option value="">全部分类</option></select>
+<input type="search" id="search" placeholder="搜索推荐问题" aria-label="搜索推荐问题">
+<button id="more">换一组 ↻</button>
+</div>
+<div class="cards" aria-label="推荐问题">
 <button><b><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="10" cy="6" rx="7" ry="3"/><path d="M3 6v12c0 2 4 3 7 3M3 12c0 2 4 3 7 3M17 6v4m-3 5a4.5 4.5 0 1 1 0 5m0-8v4h4"/></svg>备份恢复</b><span>如何验证备份数据能否成功恢复？</span></button>
 <button><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 21H4V3h13v6M8 8h5m-5 4h2m9 7 3 3"/><circle cx="16" cy="16" r="4"/></svg>日志审计</b><span>排查异常登录时，应重点查看哪些日志字段？</span></button>
 <button><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>数据分级</b><span>如何按敏感程度对企业数据进行分级？</span></button>
-</div><button id="more" hidden style="color:var(--green);margin-top:18px">换一组问题 ↻</button></section>
+</div><p id="empty" role="status" hidden>没有匹配的问题，换个关键词或直接在下方提问。</p></section>
 <section class="wrap" id="thread" role="log" aria-label="问答记录"></section>
 </main>
 <footer><div class="wrap"><form><textarea rows="1" aria-label="输入问题" placeholder="输入你的安全防御问题…"></textarea>
@@ -74,21 +81,32 @@ function refresh(){
   $('#count').textContent=active?'正在检索…':turns.length?`已完成 ${turns.length/2} 轮对话`:'新对话';
   input.placeholder=turns.length?'继续追问…':'输入你的安全防御问题…';
 }
-function render({answer,sources,mode}){
+const officialHosts=new Set(['consumer.ftc.gov','support.apple.com','support.google.com','www.nist.gov','www.cisecurity.org']);
+function sourceLabel(source){
+  if(typeof source==='string'){
+    try{
+      const url=new URL(source);
+      if(url.protocol==='https:'&&!url.username&&!url.password&&officialHosts.has(url.host)){
+        const link=node('a','',url.hostname+' ↗');
+        link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';
+        return link;
+      }
+    }catch{/* Local knowledge base entry. */}
+  }
+  return '知识库';
+}
+function render({answer,sources,mode,suggestions}){
   if(typeof answer!=='string'||!answer.trim()||!Array.isArray(sources)) throw Error();
   const box=node('article','reply'), label=node('div','meta','CyberRAG');
-  if(mode) label.append(node('small','',mode));
+  if(mode) label.append(node('small','',`模式：${mode}`));
   const body=node('div','answer');
   box.append(label,body);
   const evidence=sources.map((s,i)=>{
     const item=node('details');
     const score=Number.isFinite(s.score)?` · 相关度 ${s.score.toFixed(3)}`:'';
-    item.append(node('summary','',`[${i+1}] ${s.title||'参考资料'}`),node('p','',s.text),node('small','',`${s.source||'知识库'}${score}`));
-    if(/^https:\/\//.test(s.source)){
-      const link=node('a','','查看官方来源 ↗');
-      link.href=s.source;link.target='_blank';link.rel='noopener noreferrer';
-      item.append(document.createElement('br'),link);
-    }
+    const credit=node('small','','来源：');
+    credit.append(sourceLabel(s.source),score);
+    item.append(node('summary','',`[${i+1}] ${s.title||'参考资料'}`),node('p','',s.text),credit);
     box.append(item);
     return item;
   });
@@ -105,12 +123,24 @@ function render({answer,sources,mode}){
     start=match.index+match[0].length;
   }
   body.append(answer.slice(start));
+  if(Array.isArray(suggestions)){
+    const choices=node('div','suggestions');
+    choices.append(node('strong','','补充条件（点击发送）'));
+    for(const value of new Set(suggestions)){
+      if(typeof value!=='string'||!value.trim()) continue;
+      const button=node('button','',value.trim());
+      button.onclick=()=>ask(value.trim());
+      choices.append(button);
+    }
+    if(choices.childElementCount>1) box.append(choices);
+  }
   return box;
 }
 async function ask(question){
   if(active||!question) return;
   const request=new AbortController();
   active=request;
+  thread.querySelector('.suggestions')?.remove();
   welcome.hidden=true;
   input.value='';refresh();
   const pending=node('div','reply pending','正在检索防御知识库…');
@@ -147,18 +177,37 @@ input.onkeydown=e=>{
 };
 const cards=Array.from(document.querySelectorAll('.cards button'));
 for(const card of cards) card.onclick=()=>ask(card.querySelector('span').textContent);
-fetch('/examples').then(r=>r.json()).then(samples=>{
-  if(!Array.isArray(samples)||samples.length<3)return;
-  const presets=cards.map(card=>[card.querySelector('b').textContent,card.querySelector('span').textContent]);
-  const pool=[...samples.map(q=>['日常防护',q]),...presets];
-  let i=0;
-  $('#more').hidden=false;
-  $('#more').onclick=()=>cards.forEach(card=>{
-    const [title,question]=pool[i++%pool.length];
-    card.querySelector('b').textContent=title;
-    card.querySelector('span').textContent=question;
+const category=$('#category'), search=$('#search'), more=$('#more');
+const presets=cards.map(card=>({category:card.querySelector('b').textContent,title:card.querySelector('span').textContent}));
+const icons=cards.map(card=>card.querySelector('svg'));
+let library=[],page=0;
+function showQuestions(){
+  const keyword=search.value.trim().toLowerCase();
+  const filtered=category.value||keyword;
+  const pool=filtered?library.filter(q=>(!category.value||q.category===category.value)&&
+    `${q.category} ${q.title}`.toLowerCase().includes(keyword)):[...presets,...library];
+  const pages=Math.ceil(pool.length/cards.length);
+  if(page>=pages) page=0;
+  more.disabled=pages<=1;
+  $('#empty').hidden=pool.length!==0;
+  cards.forEach((card,i)=>{
+    const q=pool[page*cards.length+i];
+    card.hidden=!q;
+    if(!q)return;
+    card.querySelector('b').replaceChildren(icons[i],q.category);
+    card.querySelector('span').textContent=q.title;
   });
-}).catch(()=>{});
+}
+category.onchange=search.oninput=()=>{page=0;showQuestions();};
+more.onclick=()=>{page++;showQuestions();};
+fetch('/library').then(r=>r.ok?r.json():null).then(rows=>{
+  if(!Array.isArray(rows))return;
+  library=rows.filter(q=>typeof q?.title==='string'&&q.title.trim()&&typeof q.category==='string'&&q.category.trim());
+  if(!library.length)return;
+  for(const name of new Set(library.map(q=>q.category))) category.add(new Option(name,name));
+  $('.browse').hidden=false;
+  showQuestions();
+}).catch(()=>{/* Keep the three built-in questions available offline. */});
 $('#clear').onclick=()=>{
   if((thread.childElementCount||input.value)&&!confirm('清空本次对话和输入内容？')) return;
   active?.abort();active=null;turns.length=0;

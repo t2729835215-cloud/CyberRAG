@@ -15,10 +15,9 @@ def main():
     questions=[json.loads(line) for line in path.read_text(encoding='utf-8').splitlines()]
     assert not {q['question'] for q in questions} & {c['question'] for _,c in cases()}
     from fastapi.testclient import TestClient
-    from app import app,engine
-    assert isinstance(engine,Hybrid)
-    engine.flexible=False  # reproduce frozen V3 rather than V3.1
-    client=TestClient(app)
+    import app as web
+    engine=web.engine=Hybrid(flexible=False)
+    client=TestClient(web.app)
     samples=client.get('/examples').json()
     assert len(samples)==25
     OUT.mkdir(exist_ok=True)
