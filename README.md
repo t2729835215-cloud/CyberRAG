@@ -2,11 +2,19 @@
 
 课程方向 01 NLP。围绕备份恢复、数据分级流转、日志留存、权限复核、终端更新，把**教学模拟制度**与**通用防御科普**分开检索。数据和推理都留在本机，不需要云端 API Key。模拟制度中的数字不能作为合规依据。
 
-![本地首页](demo-v7.png)
+![本地首页](demo-v8.png)
+
+## V8：校园安全、长输入与消融
+
+- 下方检索模式选 **校园 · 120 篇**，首页选择“校园安全”分类。该模式在扩展库上增加 25 条来自 12 个官方页面的校园问答。`profile=campus` 可浏览 100 条附具体官方链接的推荐题。原 20 篇通用科普和 5,400 条模拟制度仍在，总计 5,520 条。历史检索配置不变；新增条目未纳入 V6 盲测。
+- [消融视图](http://127.0.0.1:8765/dashboard#ablation) 对比 3 种检索策略与 1、3、5 段返回上限。运行 `python evaluate_ablation.py`，已有结果时新文件写入 `results/reproduced/`。216 行是同一批 24 题的组合计分，不是 216 道新题。`python -m unittest test_ablation` 检查计分和策略实现。
+- [长上下文视图](http://127.0.0.1:8765/dashboard#long) 展示模型对合成长记录的直接定位测试。安装 `setup_model.py` 和 `setup_v5.py` 中的资源，关闭 Demo 后执行 `python evaluate_long.py`。`python evaluate_long.py --cpu` 可使用小模型 CPU 配置替代。脚本会重写 `results/long-context.json`，先备份要保留的结果。它不读取个人文件或实际会话。
+- 看板展示首轮：长输入 6/6、短输入 1/6。`python evaluate_long.py --verify` 用新种子先长后短复核（长 2/3、短 1/3），另测无目标对照：长输入给出无依据编号，短输入多输出句号。见 `results/long-verify.json` 和报告第 11.2 节，不宜只引用首轮成绩。
+- 日常 4B 和长输入 0.6B 为不同配置。运行 `python run.py --long` 使用小模型和 Vulkan 的 35,840 token 窗口；显存不足时用 `python run.py --cpu`。长输入测试不等同于多文档问答能力。
 
 ## V7：实验看板与多文件问答
 
-1. 启动后打开 [问答页](http://127.0.0.1:8765)，点击右上角的 [实验看板](http://127.0.0.1:8765/dashboard)。五个视图只读取 `results/` 的离线汇总 JSON，不收集对话。不同实验不要合并计分。
+1. 启动后打开 [问答页](http://127.0.0.1:8765)，点击右上角的 [实验看板](http://127.0.0.1:8765/dashboard)。V8 的七个视图读取 `results/` 的离线结果，不收集对话。不同实验不要合并计分。
 2. 点击“文档问答”，按住 Ctrl 同时选择 `examples/备份计划.txt` 和 `examples/日志规范.md`，提问“异地备份时间和日志归档周期分别是什么？”。点击编号核对各文件第 3 行。示例为教学虚构资料。
 3. 每次选择 1–5 份不同名的文件，每份 ≤2 MiB，合计 ≤6 MiB，单份仍有下述 V5 解析限制。每轮携带全部文件，在本机内存中解析。多文件模式最多展示 5 段，每份最多 2 段；不交给聊天模型生成综合结论。一次只选一份时沿用 V5 检索。`POST /ask` 的 `documents` 为 `[{"name":"文件名.txt","data":"纯Base64"}]`，不能与旧的 `document` 同用。
 4. `python evaluate_multi.py` 复现 24 题文件检索比较，`python -m unittest -v test_multi test_personal test_documents test_v3` 运行 16 项测试，`python check_web.py` 检查浏览器与接口。详见报告第 10 节。多文件查询仍有多引无关文件的风险，请逐条核对。

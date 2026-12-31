@@ -29,8 +29,9 @@ class Reranker:
 
 
 class RankedAssistant(Assistant):
-    def __init__(self,extra=True,cross=None):
-        super().__init__(extra_files=('guide.jsonl','learn.jsonl') if extra else ('guide.jsonl',))
+    def __init__(self,extra=True,cross=None,campus=False):
+        files=('guide.jsonl','learn.jsonl') if extra else ('guide.jsonl',)
+        super().__init__(extra_files=files+('campus.jsonl',) if campus else files)
         self.cross=cross if cross is not None else Reranker()
 
     def retrieve(self,q):

@@ -1,0 +1,424 @@
+{
+  "sha256": "ce0dd5baaa4a5bfa7975c99be54b52320ce6f308223d69de4377d263c58fa76b",
+  "note": "同一批24题的事后分析，非独立验证；文件引用为微平均F1，分母为零时为null。",
+  "pool": {
+    "1": {
+      "all": {
+        "n": 24,
+        "avg_chunks": 0.7916666666666666,
+        "strict": 11,
+        "exact_files": 11,
+        "citation_f1": 0.6545454545454545,
+        "extra_files": 1,
+        "missing_files": 18,
+        "extra_cases": 1,
+        "missing_cases": 13
+      },
+      "single": {
+        "n": 8,
+        "avg_chunks": 1.0,
+        "strict": 7,
+        "exact_files": 7,
+        "citation_f1": 0.875,
+        "extra_files": 1,
+        "missing_files": 1,
+        "extra_cases": 1,
+        "missing_cases": 1
+      },
+      "multi": {
+        "n": 12,
+        "avg_chunks": 0.9166666666666666,
+        "strict": 0,
+        "exact_files": 0,
+        "citation_f1": 0.5641025641025641,
+        "extra_files": 0,
+        "missing_files": 17,
+        "extra_cases": 0,
+        "missing_cases": 12
+      },
+      "outside": {
+        "n": 4,
+        "avg_chunks": 0.0,
+        "strict": 4,
+        "exact_files": 4,
+        "citation_f1": null,
+        "extra_files": 0,
+        "missing_files": 0,
+        "extra_cases": 0,
+        "missing_cases": 0
+      }
+    },
+    "3": {
+      "all": {
+        "n": 24,
+        "avg_chunks": 1.2916666666666667,
+        "strict": 15,
+        "exact_files": 15,
+        "citation_f1": 0.8307692307692308,
+        "extra_files": 2,
+        "missing_files": 9,
+        "extra_cases": 2,
+        "missing_cases": 7
+      },
+      "single": {
+        "n": 8,
+        "avg_chunks": 1.5,
+        "strict": 6,
+        "exact_files": 6,
+        "citation_f1": 0.8888888888888888,
+        "extra_files": 2,
+        "missing_files": 0,
+        "extra_cases": 2,
+        "missing_cases": 0
+      },
+      "multi": {
+        "n": 12,
+        "avg_chunks": 1.5833333333333333,
+        "strict": 5,
+        "exact_files": 5,
+        "citation_f1": 0.8085106382978723,
+        "extra_files": 0,
+        "missing_files": 9,
+        "extra_cases": 0,
+        "missing_cases": 7
+      },
+      "outside": {
+        "n": 4,
+        "avg_chunks": 0.0,
+        "strict": 4,
+        "exact_files": 4,
+        "citation_f1": null,
+        "extra_files": 0,
+        "missing_files": 0,
+        "extra_cases": 0,
+        "missing_cases": 0
+      }
+    },
+    "5": {
+      "all": {
+        "n": 24,
+        "avg_chunks": 1.2916666666666667,
+        "strict": 15,
+        "exact_files": 15,
+        "citation_f1": 0.8307692307692308,
+        "extra_files": 2,
+        "missing_files": 9,
+        "extra_cases": 2,
+        "missing_cases": 7
+      },
+      "single": {
+        "n": 8,
+        "avg_chunks": 1.5,
+        "strict": 6,
+        "exact_files": 6,
+        "citation_f1": 0.8888888888888888,
+        "extra_files": 2,
+        "missing_files": 0,
+        "extra_cases": 2,
+        "missing_cases": 0
+      },
+      "multi": {
+        "n": 12,
+        "avg_chunks": 1.5833333333333333,
+        "strict": 5,
+        "exact_files": 5,
+        "citation_f1": 0.8085106382978723,
+        "extra_files": 0,
+        "missing_files": 9,
+        "extra_cases": 0,
+        "missing_cases": 7
+      },
+      "outside": {
+        "n": 4,
+        "avg_chunks": 0.0,
+        "strict": 4,
+        "exact_files": 4,
+        "citation_f1": null,
+        "extra_files": 0,
+        "missing_files": 0,
+        "extra_cases": 0,
+        "missing_cases": 0
+      }
+    }
+  },
+  "v7": {
+    "1": {
+      "all": {
+        "n": 24,
+        "avg_chunks": 0.8333333333333334,
+        "strict": 11,
+        "exact_files": 11,
+        "citation_f1": 0.6785714285714286,
+        "extra_files": 1,
+        "missing_files": 17,
+        "extra_cases": 1,
+        "missing_cases": 13
+      },
+      "single": {
+        "n": 8,
+        "avg_chunks": 1.0,
+        "strict": 7,
+        "exact_files": 7,
+        "citation_f1": 0.875,
+        "extra_files": 1,
+        "missing_files": 1,
+        "extra_cases": 1,
+        "missing_cases": 1
+      },
+      "multi": {
+        "n": 12,
+        "avg_chunks": 1.0,
+        "strict": 0,
+        "exact_files": 0,
+        "citation_f1": 0.6,
+        "extra_files": 0,
+        "missing_files": 16,
+        "extra_cases": 0,
+        "missing_cases": 12
+      },
+      "outside": {
+        "n": 4,
+        "avg_chunks": 0.0,
+        "strict": 4,
+        "exact_files": 4,
+        "citation_f1": null,
+        "extra_files": 0,
+        "missing_files": 0,
+        "extra_cases": 0,
+        "missing_cases": 0
+      }
+    },
+    "3": {
+      "all": {
+        "n": 24,
+        "avg_chunks": 1.8333333333333333,
+        "strict": 18,
+        "exact_files": 18,
+        "citation_f1": 0.9230769230769231,
+        "extra_files": 6,
+        "missing_files": 0,
+        "extra_cases": 6,
+        "missing_cases": 0
+      },
+      "single": {
+        "n": 8,
+        "avg_chunks": 1.375,
+        "strict": 5,
+        "exact_files": 5,
+        "citation_f1": 0.8421052631578947,
+        "extra_files": 3,
+        "missing_files": 0,
+        "extra_cases": 3,
+        "missing_cases": 0
+      },
+      "multi": {
+        "n": 12,
+        "avg_chunks": 2.75,
+        "strict": 9,
+        "exact_files": 9,
+        "citation_f1": 0.9491525423728814,
+        "extra_files": 3,
+        "missing_files": 0,
+        "extra_cases": 3,
+        "missing_cases": 0
+      },
+      "outside": {
+        "n": 4,
+        "avg_chunks": 0.0,
+        "strict": 4,
+        "exact_files": 4,
+        "citation_f1": null,
+        "extra_files": 0,
+        "missing_files": 0,
+        "extra_cases": 0,
+        "missing_cases": 0
+      }
+    },
+    "5": {
+      "all": {
+        "n": 24,
+        "avg_chunks": 1.9583333333333333,
+        "strict": 18,
+        "exact_files": 18,
+        "citation_f1": 0.9230769230769231,
+        "extra_files": 6,
+        "missing_files": 0,
+        "extra_cases": 6,
+        "missing_cases": 0
+      },
+      "single": {
+        "n": 8,
+        "avg_chunks": 1.375,
+        "strict": 5,
+        "exact_files": 5,
+        "citation_f1": 0.8421052631578947,
+        "extra_files": 3,
+        "missing_files": 0,
+        "extra_cases": 3,
+        "missing_cases": 0
+      },
+      "multi": {
+        "n": 12,
+        "avg_chunks": 3.0,
+        "strict": 9,
+        "exact_files": 9,
+        "citation_f1": 0.9491525423728814,
+        "extra_files": 3,
+        "missing_files": 0,
+        "extra_cases": 3,
+        "missing_cases": 0
+      },
+      "outside": {
+        "n": 4,
+        "avg_chunks": 0.0,
+        "strict": 4,
+        "exact_files": 4,
+        "citation_f1": null,
+        "extra_files": 0,
+        "missing_files": 0,
+        "extra_cases": 0,
+        "missing_cases": 0
+      }
+    }
+  },
+  "v7_score": {
+    "1": {
+      "all": {
+        "n": 24,
+        "avg_chunks": 0.8333333333333334,
+        "strict": 11,
+        "exact_files": 11,
+        "citation_f1": 0.6785714285714286,
+        "extra_files": 1,
+        "missing_files": 17,
+        "extra_cases": 1,
+        "missing_cases": 13
+      },
+      "single": {
+        "n": 8,
+        "avg_chunks": 1.0,
+        "strict": 7,
+        "exact_files": 7,
+        "citation_f1": 0.875,
+        "extra_files": 1,
+        "missing_files": 1,
+        "extra_cases": 1,
+        "missing_cases": 1
+      },
+      "multi": {
+        "n": 12,
+        "avg_chunks": 1.0,
+        "strict": 0,
+        "exact_files": 0,
+        "citation_f1": 0.6,
+        "extra_files": 0,
+        "missing_files": 16,
+        "extra_cases": 0,
+        "missing_cases": 12
+      },
+      "outside": {
+        "n": 4,
+        "avg_chunks": 0.0,
+        "strict": 4,
+        "exact_files": 4,
+        "citation_f1": null,
+        "extra_files": 0,
+        "missing_files": 0,
+        "extra_cases": 0,
+        "missing_cases": 0
+      }
+    },
+    "3": {
+      "all": {
+        "n": 24,
+        "avg_chunks": 1.8333333333333333,
+        "strict": 16,
+        "exact_files": 16,
+        "citation_f1": 0.8947368421052632,
+        "extra_files": 6,
+        "missing_files": 2,
+        "extra_cases": 6,
+        "missing_cases": 2
+      },
+      "single": {
+        "n": 8,
+        "avg_chunks": 1.375,
+        "strict": 5,
+        "exact_files": 5,
+        "citation_f1": 0.8421052631578947,
+        "extra_files": 3,
+        "missing_files": 0,
+        "extra_cases": 3,
+        "missing_cases": 0
+      },
+      "multi": {
+        "n": 12,
+        "avg_chunks": 2.75,
+        "strict": 7,
+        "exact_files": 7,
+        "citation_f1": 0.9122807017543859,
+        "extra_files": 3,
+        "missing_files": 2,
+        "extra_cases": 3,
+        "missing_cases": 2
+      },
+      "outside": {
+        "n": 4,
+        "avg_chunks": 0.0,
+        "strict": 4,
+        "exact_files": 4,
+        "citation_f1": null,
+        "extra_files": 0,
+        "missing_files": 0,
+        "extra_cases": 0,
+        "missing_cases": 0
+      }
+    },
+    "5": {
+      "all": {
+        "n": 24,
+        "avg_chunks": 1.9583333333333333,
+        "strict": 18,
+        "exact_files": 18,
+        "citation_f1": 0.9230769230769231,
+        "extra_files": 6,
+        "missing_files": 0,
+        "extra_cases": 6,
+        "missing_cases": 0
+      },
+      "single": {
+        "n": 8,
+        "avg_chunks": 1.375,
+        "strict": 5,
+        "exact_files": 5,
+        "citation_f1": 0.8421052631578947,
+        "extra_files": 3,
+        "missing_files": 0,
+        "extra_cases": 3,
+        "missing_cases": 0
+      },
+      "multi": {
+        "n": 12,
+        "avg_chunks": 3.0,
+        "strict": 9,
+        "exact_files": 9,
+        "citation_f1": 0.9491525423728814,
+        "extra_files": 3,
+        "missing_files": 0,
+        "extra_cases": 3,
+        "missing_cases": 0
+      },
+      "outside": {
+        "n": 4,
+        "avg_chunks": 0.0,
+        "strict": 4,
+        "exact_files": 4,
+        "citation_f1": null,
+        "extra_files": 0,
+        "missing_files": 0,
+        "extra_cases": 0,
+        "missing_cases": 0
+      }
+    }
+  }
+}

@@ -11,8 +11,8 @@ from indexer import ROOT
 
 def main():
     client=TestClient(app)
-    for profile,count in [('fast',50),('standard',50),('expanded',75)]:
-        if profile=='expanded' and not client.get('/runtime').json()['reranker']:
+    for profile,count in [('fast',50),('standard',50),('expanded',75),('campus',100)]:
+        if profile in ('expanded','campus') and not client.get('/runtime').json()['reranker']:
             continue
         cards=client.get('/library',params={'profile':profile}).json()
         assert len(cards)==len(set(x['title'] for x in cards))==count
@@ -69,7 +69,9 @@ def main():
                 finally:
                     proc.terminate()
                     proc.wait(timeout=8)
-            for size,output,route in [('1400,950','demo-v7.png','/'),('390,844','demo-v7-narrow.png','/_narrow_preview'),('1440,1100','dashboard-v7.png','/dashboard')]:
+            pages=[('1400,950','demo-v8.png','/'),('390,844','demo-v8-narrow.png','/_narrow_preview'),
+                   ('1440,1060','dashboard-v8.png','/dashboard#long'),('1440,1000','ablation-v8.png','/dashboard#ablation')]
+            for size,output,route in pages:
                 with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
                     subprocess.run([str(chrome),'--headless','--disable-gpu','--disable-extensions','--no-first-run','--user-data-dir='+folder,'--window-size='+size,'--virtual-time-budget=3000','--screenshot='+str(ROOT/output),url+route],check=True,timeout=25)
                 assert (ROOT/output).stat().st_size>10000

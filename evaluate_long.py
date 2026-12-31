@@ -36,9 +36,12 @@ def notices(seed):
     return number,records
 
 
-def probe(seed,position,long):
+def probe(seed,position,long,absent=False):
     expected,records=notices(seed)
     target='【银杏馆蓝鲸项目】归档编号为'+expected+'。\n'
+    if absent:
+        target=''
+        expected='未知'
     # Select whole lines before adding the target, never slice model inputs.
     if long:
         count=int(34000*len(records)/len(tokens(''.join(records))))
@@ -49,7 +52,7 @@ def probe(seed,position,long):
     prompt=before+target+''.join(records[at:count])+TAIL
     ids=tokens(prompt)
     assert (32768<len(ids)<35000 if long else len(ids)<1500)
-    assert prompt.count(expected)==1
+    assert (prompt.count('银杏馆蓝鲸项目')==1 if absent else prompt.count(expected)==1)
     offset=len(tokens(before))
     then=time.perf_counter()
     result=request('/completion',prompt=ids,temperature=0,seed=17,n_predict=24,cache_prompt=False,stop=['<|im_end|>'])
@@ -69,16 +72,25 @@ def probe(seed,position,long):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--cpu',action='store_true')
+    parser.add_argument('--verify',action='store_true',help='New seeds, long first and absent-target controls')
     args=parser.parse_args()
     proc=start(long_gpu=not args.cpu)
     try:
         report=dict(model=os.environ['CYBERRAG_MODEL'],backend=os.environ['CYBERRAG_BACKEND'],context=int(os.environ['CYBERRAG_CONTEXT']),rows=[])
-        for repeat in range(2):
+        if args.verify:
             for i,position in enumerate((.05,.5,.95)):
-                for long in (False,True):
-                    report['rows'].append(probe(8120+repeat*3+i,position,long))
+                for long in (True,False):
+                    report['rows'].append(probe(9200+i,position,long))
+            for long in (True,False):
+                report['rows'].append(probe(9300,.5,long,absent=True))
+        else:
+            for repeat in range(2):
+                for i,position in enumerate((.05,.5,.95)):
+                    for long in (False,True):
+                        report['rows'].append(probe(8120+repeat*3+i,position,long))
         OUT.mkdir(exist_ok=True)
-        (OUT/'long-context.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
+        name='long-verify.json' if args.verify else 'long-context.json'
+        (OUT/name).write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
     finally:
         proc.terminate()
         proc.wait(timeout=10)
