@@ -53,7 +53,7 @@ def policy_turns(q,history):
     return list(reversed(turns))
 
 
-def recognize(lex,turns):
+def recognize(lex,turns,guard=True):
     candidates=[]
     for num,(prefix,topic,alias,axes) in enumerate(lex):
         values=[set() for _ in axes]
@@ -65,6 +65,8 @@ def recognize(lex,turns):
                 now=scan(axis,text)
                 if k==3:
                     now=status_values(num,text,now)
+                    if guard and num==3 and re.search(r'(?:复核|复查|审查)(?:已经|已|结果为|结果是)?(?:过关|达标|没问题)',text) and not re.search(r'是否|有没有|能否|是不是|不确定|尚不清楚',text):
+                        now.add(5)
                 if not now:
                     continue
                 if len(now)==1 and (re.search(r'更正为|改成|应该是|以.+为准',turn) or
@@ -95,7 +97,8 @@ def recognize(lex,turns):
 
 
 class Assistant(Hybrid):
-    def __init__(self):
+    def __init__(self,guard=True):
+        self.guard=guard
         super().__init__(extra_files=('guide.jsonl',))
         self.exact={clean(d['title']).lower():d for d in self.faq}
 
@@ -110,7 +113,7 @@ class Assistant(Hybrid):
     def answer(self,q,history=(),llm=True):
         direct=clean(q).lower() in self.exact
         if not direct:
-            result=recognize(self.lex,policy_turns(q,history))
+            result=recognize(self.lex,policy_turns(q,history),self.guard)
             if isinstance(result,dict):
                 return result
             if result:

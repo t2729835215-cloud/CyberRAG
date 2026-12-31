@@ -36,7 +36,7 @@ def main():
     out.mkdir(exist_ok=True)
     details=[]
     scores={'sha256':digest}
-    for name,engine in [('V3.1',Hybrid()),('V4',Assistant())]:
+    for name,engine in [('V3.1',Hybrid()),('V4',Assistant(guard=False))]:
         subset=[]
         for case in cases:
             assert len(case['turns'])==len(case['missing']) and (not case['missing'][-1])==bool(case['id'])

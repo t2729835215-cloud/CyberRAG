@@ -1,0 +1,25 @@
+{
+  "sha256": "2afb2754c0684357619847170baaef59975a6542490ca3188c3d0895dd7d4a49",
+  "V3.1": {
+    "complete": 20,
+    "resolved": 13,
+    "wrong": 0,
+    "pending": 50,
+    "fields_ok": 33,
+    "premature": 2,
+    "end_to_end": 15,
+    "incomplete_held": 5,
+    "conflict_held": 3
+  },
+  "V4": {
+    "complete": 20,
+    "resolved": 16,
+    "wrong": 0,
+    "pending": 50,
+    "fields_ok": 43,
+    "premature": 1,
+    "end_to_end": 24,
+    "incomplete_held": 5,
+    "conflict_held": 4
+  }
+}

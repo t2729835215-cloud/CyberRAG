@@ -81,7 +81,7 @@ function refresh(){
   $('#count').textContent=active?'正在检索…':turns.length?`已完成 ${turns.length/2} 轮对话`:'新对话';
   input.placeholder=turns.length?'继续追问…':'输入你的安全防御问题…';
 }
-const officialHosts=new Set(['consumer.ftc.gov','support.apple.com','support.google.com','www.nist.gov','www.cisecurity.org']);
+const officialHosts=new Set(['support.microsoft.com','consumer.ftc.gov','support.apple.com','support.google.com','www.nist.gov','www.cisecurity.org']);
 function sourceLabel(source){
   if(typeof source==='string'){
     try{
