@@ -4,7 +4,9 @@
 
 ![本地首页](demo.png)
 
-## V3：日常防护与制度追问
+## V3.1（当前默认）：日常防护与制度追问
+
+`states.py` 增加制度状态的口语匹配。执行 `python -m unittest test_v3` 做本机回归；执行 `python evaluate_states.py` 比较 V3/V3.1 的制度检索与追问，不运行生成模型。第二批 30 题中，V3.1 的完整制度命中为 9/20，缺条件追问 10/10。第一批 35 题用于诊断后不再视为 V3.1 的独立测试。详见报告第 6 节。
 
 - 首页使用“换一组问题”浏览新例子，点击回答的 `[1]` 展开原文。`resources/defense.jsonl` 新增 25 条中文改写，逐条附 FTC、Apple 或 Google 的来源链接。原 5,420 条与原始稀疏索引不变，V3 额外加载 25 条，总计 5,445 条。
 - 试问“模拟内规：订单库、核心交易、本地快照”，再补充“演练通过”。制度分支匹配四项标签及同义词，不完整或有歧义会追问，匹配后展示原文。词表使用 `make_data.py` 中的 `ASK`，因此旧制度题只能作为开发数据。
@@ -39,7 +41,7 @@ python run.py
 
 ## 复现实验
 
-先停止 Demo，在已激活的环境依次运行 `python evaluate.py` 和 `python evaluate_v2.py`，不要同时运行。前者比较基线和 V1，后者运行默认网页版本 V2 并对三版执行规则审计，新增 `results/v2.jsonl`、`v2.json`、`follow-v2.json` 和 `audit*.json`。首轮会启动独立模型进程，先检查接口、多轮和长提示词分词长度，再运行两版各 188 题。输出 `results/smoke.json`、`predictions.jsonl`、`metrics.json` 和 `comparison.svg`。长提示词只验证构造与分词，不代表通过长距离推理准确性测试。`python audit.py` 可单独重做基线和 V1 审计。CPU 型号会影响耗时及个别生成结果。
+先停止 Demo，在已激活的环境依次运行 `python evaluate.py` 和 `python evaluate_v2.py`，不要同时运行。前者比较基线和 V1，后者运行历史版本 V2 并对三版执行规则审计，新增 `results/v2.jsonl`、`v2.json`、`follow-v2.json` 和 `audit*.json`。首轮会启动独立模型进程，先检查接口、多轮和长提示词分词长度，再运行两版各 188 题。输出 `results/smoke.json`、`predictions.jsonl`、`metrics.json` 和 `comparison.svg`。长提示词只验证构造与分词，不代表通过长距离推理准确性测试。`python audit.py` 可单独重做基线和 V1 审计。CPU 型号会影响耗时及个别生成结果。
 
 - `make_data.py`：固定种子，生成 5,420 条文档和 148 道问答。`evaluate.py` 另构造 40 道不同 ID 的条件齐全对照题。
 - `indexer.py`：NFKC 清理、去重、滑窗切块、字符 2/3-gram 和英文词、TF-IDF 归一化、SciPy 稀疏向量库。

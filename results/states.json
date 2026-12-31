@@ -1,0 +1,44 @@
+{
+  "holdout": {
+    "sha256": "dbd6b36d442a5996df281f4409d2e857bf50bec469681820db4e9d43d65fd344",
+    "v3": {
+      "policy_n": 15,
+      "correct_id": 2,
+      "wrong_id": 0,
+      "incomplete_n": 4,
+      "clarified": 4,
+      "incomplete_answered": 0,
+      "citation_f1": 0.23529411764705882
+    },
+    "v3.1": {
+      "policy_n": 15,
+      "correct_id": 14,
+      "wrong_id": 0,
+      "incomplete_n": 4,
+      "clarified": 4,
+      "incomplete_answered": 0,
+      "citation_f1": 0.9655172413793104
+    }
+  },
+  "blind2": {
+    "sha256": "9e391bc304edd714bc0ceda1e974369698391bd9ca7374499a17213d13c12212",
+    "v3": {
+      "policy_n": 20,
+      "correct_id": 0,
+      "wrong_id": 0,
+      "incomplete_n": 10,
+      "clarified": 10,
+      "incomplete_answered": 0,
+      "citation_f1": 0.0
+    },
+    "v3.1": {
+      "policy_n": 20,
+      "correct_id": 9,
+      "wrong_id": 0,
+      "incomplete_n": 10,
+      "clarified": 10,
+      "incomplete_answered": 0,
+      "citation_f1": 0.6206896551724138
+    }
+  }
+}
