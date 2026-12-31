@@ -66,6 +66,7 @@ def main():
         from fastapi.testclient import TestClient
         import app as web
         from functools import partial
+        web.engine = engine
         web.respond = partial(respond,improved=True)
         client=TestClient(web.app)
         assert client.get('/').status_code==200

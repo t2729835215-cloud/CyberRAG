@@ -48,7 +48,7 @@ footer{padding:10px 20px max(14px,env(safe-area-inset-bottom));background:linear
 <button><b><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="10" cy="6" rx="7" ry="3"/><path d="M3 6v12c0 2 4 3 7 3M3 12c0 2 4 3 7 3M17 6v4m-3 5a4.5 4.5 0 1 1 0 5m0-8v4h4"/></svg>备份恢复</b><span>如何验证备份数据能否成功恢复？</span></button>
 <button><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 21H4V3h13v6M8 8h5m-5 4h2m9 7 3 3"/><circle cx="16" cy="16" r="4"/></svg>日志审计</b><span>排查异常登录时，应重点查看哪些日志字段？</span></button>
 <button><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>数据分级</b><span>如何按敏感程度对企业数据进行分级？</span></button>
-</div></section>
+</div><button id="more" hidden style="color:var(--green);margin-top:18px">换一组问题 ↻</button></section>
 <section class="wrap" id="thread" role="log" aria-label="问答记录"></section>
 </main>
 <footer><div class="wrap"><form><textarea rows="1" aria-label="输入问题" placeholder="输入你的安全防御问题…"></textarea>
@@ -84,6 +84,11 @@ function render({answer,sources,mode}){
     const item=node('details');
     const score=Number.isFinite(s.score)?` · 相关度 ${s.score.toFixed(3)}`:'';
     item.append(node('summary','',`[${i+1}] ${s.title||'参考资料'}`),node('p','',s.text),node('small','',`${s.source||'知识库'}${score}`));
+    if(/^https:\/\//.test(s.source)){
+      const link=node('a','','查看官方来源 ↗');
+      link.href=s.source;link.target='_blank';link.rel='noopener noreferrer';
+      item.append(document.createElement('br'),link);
+    }
     box.append(item);
     return item;
   });
@@ -140,7 +145,20 @@ input.oninput=refresh;
 input.onkeydown=e=>{
   if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&matchMedia('(pointer:fine)').matches){e.preventDefault();form.requestSubmit();}
 };
-for(const card of document.querySelectorAll('.cards button')) card.onclick=()=>ask(card.querySelector('span').textContent);
+const cards=Array.from(document.querySelectorAll('.cards button'));
+for(const card of cards) card.onclick=()=>ask(card.querySelector('span').textContent);
+fetch('/examples').then(r=>r.json()).then(samples=>{
+  if(!Array.isArray(samples)||samples.length<3)return;
+  const presets=cards.map(card=>[card.querySelector('b').textContent,card.querySelector('span').textContent]);
+  const pool=[...samples.map(q=>['日常防护',q]),...presets];
+  let i=0;
+  $('#more').hidden=false;
+  $('#more').onclick=()=>cards.forEach(card=>{
+    const [title,question]=pool[i++%pool.length];
+    card.querySelector('b').textContent=title;
+    card.querySelector('span').textContent=question;
+  });
+}).catch(()=>{});
 $('#clear').onclick=()=>{
   if((thread.childElementCount||input.value)&&!confirm('清空本次对话和输入内容？')) return;
   active?.abort();active=null;turns.length=0;
