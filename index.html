@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f9fa">
-<title>CyberRAG · 网络安全防御知识问答</title>
+<title>CyberRAG V5 · 网络安全防御知识问答</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#142d37;--soft:#58717a;--line:#dce7e8;--green:#007568;--width:880px}
@@ -34,14 +34,29 @@ footer{padding:10px 20px max(14px,env(safe-area-inset-bottom));background:linear
 @media(max-width:680px){header{padding:10px 14px}.brand small,.keys{display:none}main{padding:0 14px;scrollbar-gutter:auto}#welcome{padding:18px 0}.radar{zoom:.75}#welcome p{font-size:13px}.cards{grid-template-columns:1fr;gap:9px;margin-top:20px}.cards button{padding:11px 14px;border-radius:13px}.cards b{font-size:14px}.cards svg{width:29px;height:29px;padding:5px}.cards span{margin:3px 0 0 40px;font-size:13px}.reply{padding:14px}footer{padding:6px 12px max(9px,env(safe-area-inset-bottom))}form{padding:10px 12px}.bar{margin-top:4px}#send{height:36px;width:36px}}
 .browse{display:flex;align-items:center;gap:9px;margin:24px auto 0;max-width:620px;font-size:14px}.browse input,.browse select{background:white;color:inherit;border:1px solid #c7dcda;border-radius:11px;font:inherit;padding:8px;min-width:0;height:42px;outline-color:var(--green)}.browse input{flex:1}.browse select{max-width:38%}.browse:not([hidden])+.cards{margin-top:16px}.browse[hidden]{display:none}#more,.reply a{color:var(--green)}#more:disabled{color:var(--soft);opacity:.65}.cards button{overflow-wrap:anywhere;min-width:0}.cards button[hidden]{display:none}.cards b{font-weight:600}.meta,.suggestions{flex-wrap:wrap}.suggestions{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}.suggestions strong{width:100%}.suggestions button{border:1px solid #a8dcd4;border-radius:12px;background:#effaf7;color:var(--green);text-align:left;padding:7px 12px;max-width:100%}.suggestions button:hover{background:#daf6ef}
 @media(max-width:680px){.browse{gap:6px;margin-top:15px;flex-wrap:wrap}.browse input{order:-1;flex:1 0 100%;font-size:16px}.browse select{max-width:72%;margin-right:auto}.browse:not([hidden])+.cards{margin-top:10px}#more{padding:8px 2px}.radar{display:none}.wrap{min-width:0}}
+#runtime{font-size:12px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:44vw}
+.tools{display:flex;align-items:center;gap:6px;font-size:14px;padding:9px 14px;background:#ffffffaa;border-bottom:1px solid var(--line);color:var(--green)}
+.tools select{flex:1;min-width:0;font:inherit;color:var(--ink);background:white;border:1px solid var(--line);border-radius:9px;padding:7px}
+.tools button,dialog button,#attach{padding:7px 10px;border-radius:9px;color:var(--green);background:#e4f4f0}#new{background:var(--green);color:white}#remove,#wipe{color:#a43624;background:#fff3ee}
+#documentNote{text-align:center;overflow-wrap:anywhere;padding:20px 0}#documentNote h2{color:var(--green)}#attach{font-size:13px}.bar{flex-wrap:wrap}#count{margin-right:auto}
+dialog{width:min(92%,420px);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px}dialog::backdrop{background:#142d3755}dialog h2{margin:0 0 14px;font-size:19px}dialog button:last-child{float:right}input[type=checkbox]{accent-color:var(--green)}
+@media(max-width:680px){.tools{flex-wrap:wrap;gap:4px;padding:6px 12px}.tools select{flex-basis:calc(100% - 100px)}.tools button{padding:5px 8px}#clear{margin-right:auto}#runtime{white-space:normal;overflow-wrap:anywhere;line-height:1.4;max-height:none;text-align:right}.brand{font-size:17px}.bar{gap:5px}#count{font-size:11px}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 5.5 4.8 9.3 8.5 11 3.7-1.7 8.5-5.5 8.5-11V5.5Z"/><path d="m8.5 11.8 2.3 2.3 4.9-5"/></symbol></svg>
 <div id="app">
-<header><div class="brand"><div class="mark"><svg aria-hidden="true"><use href="#shield"/></svg></div><div>Cyber<span>RAG</span></div><small>防御知识库</small></div>
-<button id="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>清空对话</button></header>
+<header><div class="brand"><div class="mark"><svg aria-hidden="true"><use href="#shield"/></svg></div><div>Cyber<span>RAG</span> V5</div><small>防御知识库</small></div>
+<span id="runtime">正在读取运行信息…</span></header>
+<nav class="tools" aria-label="会话管理"><button id="new">＋ 新建会话</button><select id="sessions" aria-label="切换会话"></select><button id="rename">改名</button><button id="remove">删除</button>
+<button id="clear">清空对话</button><button id="privacy" aria-haspopup="dialog">仅内存</button></nav>
+<dialog id="settings" aria-labelledby="settingsTitle"><h2 id="settingsTitle">本机会话记录</h2>
+<label><input id="save" type="checkbox" autocomplete="off"> 在此浏览器保存普通会话</label>
+<p>默认仅保留在内存，刷新后消失。开启后，已有和新增的普通会话会以明文保存在本机，共享设备上的其他人也可能看到。请勿粘贴敏感原文。</p>
+<p>文档及文档会话始终仅在内存中。关闭保存会清除本机副本，当前页面的对话不受影响。</p>
+<button id="wipe">清除本机记录并关闭保存</button><button id="done">完成</button></dialog>
 <main>
+<section id="documentNote" class="wrap" hidden><h2>文档问答</h2><p>围绕这份文档提问，点击引用编号查看原文与位置。</p><p>每次提问仅将文件随问题发送到本服务。删除会话或刷新页面即释放文档。</p></section>
 <section class="wrap" id="welcome">
 <div class="radar" aria-hidden="true"><div class="mark"><svg><use href="#shield"/></svg></div></div>
 <h1>网络安全<span>防御知识问答</span></h1>
@@ -58,16 +73,59 @@ footer{padding:10px 20px max(14px,env(safe-area-inset-bottom));background:linear
 </div><p id="empty" role="status" hidden>没有匹配的问题，换个关键词或直接在下方提问。</p></section>
 <section class="wrap" id="thread" role="log" aria-label="问答记录"></section>
 </main>
-<footer><div class="wrap"><form><textarea rows="1" aria-label="输入问题" placeholder="输入你的安全防御问题…"></textarea>
-<div class="bar"><span id="count">新对话</span><span class="keys">Enter 发送 · Shift + Enter 换行</span><button id="send" disabled aria-label="发送问题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" stroke-width="2.3"/></svg></button></div></form>
-<p>请勿输入密码、密钥或未脱敏的日志。重要操作请核对来源。</p></div></footer>
+<footer><div class="wrap"><p id="filename" style="overflow-wrap:anywhere;max-height:4em;overflow:auto;margin:0" hidden></p><input type="file" id="file" accept=".txt,.md,.pdf" hidden><form autocomplete="off"><textarea rows="1" aria-label="输入问题" placeholder="输入你的安全防御问题…"></textarea>
+<div class="bar"><button type="button" id="attach" title="选择 TXT、MD 或 PDF（≤2 MiB），新开独立会话">文档问答</button><span id="count">新对话</span><span class="keys">Enter 发送 · Shift + Enter 换行</span><button id="send" disabled aria-label="发送问题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" stroke-width="2.3"/></svg></button></div></form>
+<p>TXT / MD / PDF ≤ 2 MiB · 选文件新开会话，仅内存使用。请勿输入密码或密钥。</p></div></footer>
 </div>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
 const main=$('main'), welcome=$('#welcome'), thread=$('#thread'), input=$('textarea'), form=$('form');
-const turns=[];
-let active=null;
+const picker=$('#sessions'), save=$('#save'), storageKey='CyberRAG.v5.chats';
+let sessions=[],current,active=null;
+function session(doc=null,title='',records=[]){return {doc,title,records,draft:''};}
+function persist(){
+  try{
+    if(!save.checked){localStorage.removeItem(storageKey);return;}
+    const ordinary=sessions.filter(s=>s.doc===null).map(({title,records})=>({title,records}));
+    localStorage.setItem(storageKey,JSON.stringify(ordinary));
+  }catch{
+    save.checked=false;
+    try{localStorage.removeItem(storageKey);}catch{}
+    alert('本机存储不可用或已满，已切回内存模式。旧记录可能未清除，请检查浏览器站点数据。');
+  }finally{$('#privacy').textContent=save.checked?'本机保存中':'仅内存';}
+}
+function updatePicker(){
+  picker.replaceChildren();
+  sessions.forEach((s,i)=>{
+    const title=s.title||s.doc?.name||s.records[0]?.question.slice(0,28)||'新会话';
+    picker.add(new Option(`${i+1} · ${s.doc?'[文档] ':''}${title}`,String(i)));
+  });
+  picker.selectedIndex=sessions.indexOf(current);
+  $('#privacy').textContent=save.checked?'本机保存中':'仅内存';
+}
+function display(s){
+  if(current) current.draft=input.value;
+  if(active){active.abort();active=null;}
+  current=s;input.value=s.draft;
+  updatePicker();thread.replaceChildren();
+  welcome.hidden=!!s.doc||!!s.records.length;
+  $('#documentNote').hidden=!s.doc||!!s.records.length;
+  $('#filename').hidden=!s.doc;
+  $('#filename').textContent=s.doc?`仅内存 · ${s.doc.name}`:'';
+  for(const [i,{question,result}] of s.records.entries()){
+    const reply=render(result);
+    if(i<s.records.length-1)reply.querySelector('.suggestions')?.remove();
+    thread.append(node('div','question',question),reply);
+  }
+  refresh();main.scrollTop=s.records.length?main.scrollHeight:0;
+}
+function create(doc=null){
+  const s=session(doc);sessions.unshift(s);display(s);if(!doc&&save.checked)persist();
+}
+function historyFor(s){
+  return s.records.slice(-256).flatMap(({question,result})=>[{role:'user',content:question},{role:'assistant',content:result.answer}]);
+}
 function node(tag,cls,text){
   const el=document.createElement(tag);
   if(cls) el.className=cls;
@@ -78,8 +136,9 @@ function refresh(){
   input.style.height='auto';
   input.style.height=input.scrollHeight+'px';
   $('#send').disabled=!!active || !input.value.trim();
-  $('#count').textContent=active?'正在检索…':turns.length?`已完成 ${turns.length/2} 轮对话`:'新对话';
-  input.placeholder=turns.length?'继续追问…':'输入你的安全防御问题…';
+  const rounds=current.records.length;
+  $('#count').textContent=active?'正在检索…':rounds?`已完成 ${rounds} 轮对话`:'新对话';
+  input.placeholder=rounds?'继续追问…':current.doc?'针对文档提问…':'输入你的安全防御问题…';
 }
 const officialHosts=new Set(['support.microsoft.com','consumer.ftc.gov','support.apple.com','support.google.com','www.nist.gov','www.cisecurity.org']);
 function sourceLabel(source){
@@ -105,7 +164,13 @@ function render({answer,sources,mode,suggestions}){
     const item=node('details');
     const score=Number.isFinite(s.score)?` · 相关度 ${s.score.toFixed(3)}`:'';
     const credit=node('small','','来源：');
-    credit.append(sourceLabel(s.source),score);
+    if(current.doc){
+      const line=s.line_start??s.start_line??s.line;
+      const end=s.line_end??s.end_line;
+      const page=s.page??s.page_number;
+      const location=[s.source||current.doc.name,s.location,page!=null?`第 ${page} 页`:'',line!=null?`第 ${line}${end!=null&&end!==line?'–'+end:''} 行`:''].filter(Boolean);
+      credit.append([...new Set(location)].join(' · '),score);
+    }else credit.append(sourceLabel(s.source),score);
     item.append(node('summary','',`[${i+1}] ${s.title||'参考资料'}`),node('p','',s.text),credit);
     box.append(item);
     return item;
@@ -141,21 +206,30 @@ async function ask(question){
   const request=new AbortController();
   active=request;
   thread.querySelector('.suggestions')?.remove();
-  welcome.hidden=true;
-  input.value='';refresh();
-  const pending=node('div','reply pending','正在检索防御知识库…');
+  welcome.hidden=true;$('#documentNote').hidden=true;
+  input.value='';current.draft='';refresh();
+  const pending=node('div','reply pending',current.doc?'正在检索文档…':'正在检索防御知识库…');
   thread.append(node('div','question',question),pending);
   main.scrollTop=main.scrollHeight;
   const timer=setTimeout(()=>request.abort(),90000);
   let message='无法连接服务，请检查网络后重试。';
   try{
-    const response=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,history:turns}),signal:request.signal});
-    if(!response.ok){message=`请求失败（HTTP ${response.status}），请稍后重试。`;throw Error();}
+    const payload={question,history:historyFor(current)};
+    if(current.doc)payload.document=current.doc;
+    const response=await fetch('/ask',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:request.signal});
+    if(!response.ok){
+      const error=await response.json().catch(()=>null);
+      const detail=error?.detail;
+      message=(typeof detail==='string'?detail:Array.isArray(detail)?detail.map(d=>d?.msg).filter(Boolean).join('；'):null)||`请求失败（HTTP ${response.status}），请稍后重试。`;
+      throw Error();
+    }
     message='服务返回的内容不完整，请重试。';
     const data=await response.json();
     if(active!==request) return;
     const reply=render(data);
-    turns.push({role:'user',content:question},{role:'assistant',content:data.answer});
+    const {answer,sources,mode,suggestions}=data;
+    current.records.push({question,result:{answer,sources,mode,suggestions}});
+    updatePicker();if(!current.doc&&save.checked)persist();
     pending.replaceWith(reply);
     reply.scrollIntoView({block:'nearest'});
   }catch(err){
@@ -209,11 +283,65 @@ fetch('/library').then(r=>r.ok?r.json():null).then(rows=>{
   showQuestions();
 }).catch(()=>{/* Keep the three built-in questions available offline. */});
 $('#clear').onclick=()=>{
-  if((thread.childElementCount||input.value)&&!confirm('清空本次对话和输入内容？')) return;
-  active?.abort();active=null;turns.length=0;
-  thread.replaceChildren();welcome.hidden=false;input.value='';refresh();main.scrollTop=0;
+  if((thread.childElementCount||input.value)&&!confirm('清空本次对话和输入内容？文档会保留至删除会话。'))return;
+  current.records=[];input.value='';display(current);if(!current.doc&&save.checked)persist();
 };
-refresh();
+picker.onchange=()=>display(sessions[picker.selectedIndex]);
+$('#new').onclick=()=>create();
+$('#rename').onclick=()=>{
+  const name=prompt('会话名称（最多 60 个字符）',current.title||current.doc?.name||current.records[0]?.question.slice(0,28)||'新会话');
+  if(!name?.trim())return;
+  current.title=name.trim().slice(0,60);updatePicker();if(!current.doc&&save.checked)persist();
+};
+$('#remove').onclick=()=>{
+  if(!confirm(current.doc?'删除此会话并释放文档及所有问答？':'永久删除当前会话？'))return;
+  sessions.splice(sessions.indexOf(current),1);
+  if(!sessions.length)sessions.push(session());
+  display(sessions[0]);if(save.checked)persist();
+};
+$('#privacy').onclick=()=>$('#settings').showModal();
+$('#done').onclick=()=>$('#settings').close();
+save.onchange=persist;
+$('#wipe').onclick=()=>{save.checked=false;persist();};
+const fileInput=$('#file'),attach=$('#attach');
+attach.onclick=()=>fileInput.click();
+fileInput.onchange=()=>{
+  const file=fileInput.files[0];fileInput.value='';
+  if(!file)return;
+  if(!/\.(txt|md|pdf)$/i.test(file.name)||!file.size||file.size>2*1024*1024){
+    alert('请选择非空的 TXT、MD 或 PDF 文件，大小不超过 2 MiB。');return;
+  }
+  const reader=new FileReader();attach.disabled=true;attach.textContent='读取中…';
+  reader.onloadend=()=>{
+    attach.disabled=false;attach.textContent='文档问答';
+    const data=reader.result?.split(',')[1];
+    if(!data){alert('无法读取文件，请重新选择。');return;}
+    create({name:file.name,data});
+  };
+  reader.readAsDataURL(file);
+};
+fetch('/runtime').then(r=>r.ok?r.json():null).then(info=>{
+  if(typeof info?.model!=='string'||typeof info.backend!=='string')throw Error();
+  const full=`模型 ${info.model} · 后端 ${info.backend}`;
+  $('#runtime').textContent=matchMedia('(max-width:680px)').matches?`${info.model.split(' ')[0]} · ${info.backend.split(' (')[0]}`:full;
+  $('#runtime').title=full;
+}).catch(()=>{$('#runtime').textContent='运行信息暂不可用';});
+save.checked=false;
+try{
+  const stored=JSON.parse(localStorage.getItem(storageKey));
+  if(Array.isArray(stored)){
+    sessions=stored.map(({title,records})=>{
+      if(typeof title!=='string'||!Array.isArray(records))throw Error();
+      for(const {question,result} of records){
+        if(typeof question!=='string'||typeof result?.answer!=='string'||!result.answer.trim()||!Array.isArray(result.sources)||result.sources.some(s=>!s||typeof s!=='object'))throw Error();
+      }
+      return session(null,title,records);
+    });
+    save.checked=true;
+  }
+}catch{$('#privacy').title='无法恢复记录，可在设置内清除本机副本';}
+if(!sessions.length)sessions.push(session());
+display(sessions[0]);
 </script>
 </body>
 </html>

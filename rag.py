@@ -1,3 +1,4 @@
+import os
 import re
 import requests
 from indexer import Index, clean, np
@@ -82,7 +83,11 @@ def query_for(question, history):
 
 
 def post(path,payload):
-    response = requests.post(MODEL+path,json=payload,timeout=(3,150))
+    if os.environ.get('CYBERRAG_OFFLINE')=='1':
+        raise requests.ConnectionError('offline')
+    with requests.Session() as session:
+        session.trust_env=False
+        response = session.post(MODEL+path,json=payload,timeout=(3,150),allow_redirects=False)
     response.raise_for_status()
     return response.json()
 
@@ -97,9 +102,12 @@ def prompt_for(q, history, text):
     while True:
         prompt = prefix+prior+suffix
         ids = post('/tokenize',{'content':prompt,'parse_special':True})['tokens']
-        if len(ids)<=40000:
+        limit = int(os.environ.get('CYBERRAG_CONTEXT','40960'))-960
+        if len(ids)<=limit:
             return prompt,len(ids)
-        prior = prior[max(1,int(len(prior)*(1-39500/len(ids)))):]
+        if not prior:
+            raise ValueError('Question too long for current context')
+        prior = prior[max(1,int(len(prior)*(1-(limit-500)/len(ids)))):]
 
 
 def respond(engine,q,history=(),improved='v2',llm=True):

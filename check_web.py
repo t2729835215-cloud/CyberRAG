@@ -1,7 +1,7 @@
 """Check the local web demo using an isolated Chrome profile and a temporary loopback port."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from threading import Thread
+from threading import Thread, Event
 import socket, subprocess, time
 import uvicorn
 from fastapi.testclient import TestClient
@@ -32,6 +32,16 @@ def main():
         return
     # Headless desktop Chrome enforces a minimum window width. Use an exact CSS viewport.
     from fastapi.responses import HTMLResponse
+    done=Event()
+    status=[]
+    @app.get('/_browser',response_class=HTMLResponse)
+    def browser():
+        return (ROOT/'tests/browser.html').read_text(encoding='utf8')
+    @app.get('/_check/{result}')
+    def checked(result:str):
+        status.append(result)
+        done.set()
+        return True
     @app.get('/_narrow_preview',response_class=HTMLResponse)
     def preview():
         return '<body style="margin:0"><iframe style="border:none;display:block;width:390px;height:844px" src="/"></iframe></body>'
@@ -47,9 +57,17 @@ def main():
                     break
                 time.sleep(.05)
             assert server.started
-            for size,output in [('1400,950','demo-v4.png'),('390,844','demo-narrow.png')]:
+            with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+                proc=subprocess.Popen([str(chrome),'--headless','--disable-gpu','--disable-extensions','--no-first-run','--user-data-dir='+folder,url+'/_browser'])
+                try:
+                    assert done.wait(22) and status==['pass'],status
+                    print('Chrome: session, switch, upload, citation, privacy and deletion passed.')
+                finally:
+                    proc.terminate()
+                    proc.wait(timeout=8)
+            for size,output in [('1400,950','demo-v5.png'),('390,844','demo-v5-narrow.png')]:
                 with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
-                    subprocess.run([str(chrome),'--headless','--disable-gpu','--disable-extensions','--no-first-run','--user-data-dir='+folder,'--window-size='+size,'--virtual-time-budget=3000','--screenshot='+str(ROOT/output),url+('/_narrow_preview' if output=='demo-narrow.png' else '')],check=True,timeout=25)
+                    subprocess.run([str(chrome),'--headless','--disable-gpu','--disable-extensions','--no-first-run','--user-data-dir='+folder,'--window-size='+size,'--virtual-time-budget=3000','--screenshot='+str(ROOT/output),url+('/_narrow_preview' if output=='demo-v5-narrow.png' else '')],check=True,timeout=25)
                 assert (ROOT/output).stat().st_size>10000
         finally:
             server.should_exit=True

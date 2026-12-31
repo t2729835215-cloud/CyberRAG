@@ -1,38 +1,75 @@
-import subprocess, time, requests, sys
+"""Local model launcher. Existing experiments use start() (V4 CPU profile)."""
+import os, re, socket, subprocess, time, sys
 from indexer import ROOT
-from rag import MODEL
+from rag import post
 
 
-def start():
+def start(large=False):
     runtime = ROOT/'runtime'
+    if large:
+        runtime /= 'v5'
     exe = runtime/'llama-server.exe'
-    weights = runtime/'qwen.gguf'
+    weights = runtime/('qwen4.gguf' if large else 'qwen.gguf')
     if not exe.exists() or not weights.exists():
-        raise FileNotFoundError('Run python -S setup_model.py first')
-    log = (runtime/'server.log').open('wb')
-    proc = subprocess.Popen([str(exe),'-m',str(weights),'--host','127.0.0.1','--port','18089','-np','1','-c','40960','-t','6'],stdout=log,stderr=subprocess.STDOUT)
-    log.close()
+        raise FileNotFoundError('Missing model runtime: '+str(runtime))
+    with socket.socket() as sock:
+        if sock.connect_ex(('127.0.0.1',18089))==0:
+            raise RuntimeError('Port 18089 is busy. Stop the other local model first.')
+    context=8192 if large else 40960
+    model='Qwen3-4B Q4_K_M' if large else 'Qwen3-0.6B Q8_0'
+    args=[str(exe),'-m',str(weights),'--host','127.0.0.1','--port','18089','-np','1','-c',str(context),'-t','6']
+    if large:
+        args.extend(['--device','Vulkan0','-ngl','18','-b','256','-ub','128'])
+    logfile=runtime/'server.log'
+    with logfile.open('wb') as log:
+        proc=subprocess.Popen(args,stdout=log,stderr=subprocess.STDOUT)
+    os.environ.pop('CYBERRAG_OFFLINE',None)
     try:
         for _ in range(90):
             if proc.poll() is not None:
                 break
             try:
-                if requests.get(MODEL+'/health',timeout=1).ok:
-                    return proc
-            except requests.RequestException:
-                pass
-            time.sleep(1)
-        raise RuntimeError('See runtime/server.log')
+                with socket.create_connection(('127.0.0.1',18089),timeout=1) as s:
+                    s.sendall(b'GET /health HTTP/1.0\r\nHost: 127.0.0.1\r\n\r\n')
+                    ready=b' 200 ' in s.recv(128).split(b'\r\n')[0]
+            except OSError:
+                ready=False
+            if ready and proc.poll() is None:
+                backend='CPU'
+                if large:
+                    match=re.search(r'offloaded (\d+)/(\d+) layers to GPU',logfile.read_text(encoding='utf8',errors='replace'))
+                    if not match or int(match[1])==0:
+                        raise RuntimeError('GPU offload not confirmed')
+                    backend=f'Vulkan + CPU ({match[1]}/{match[2]} layers)'
+                os.environ.update(CYBERRAG_CONTEXT=str(context),CYBERRAG_MODEL=model,CYBERRAG_BACKEND=backend)
+                print(model,backend,'context:',context,flush=True)
+                return proc
+            time.sleep(.8)
+        raise RuntimeError('See '+str(logfile))
     except BaseException:
         proc.terminate()
+        proc.wait(timeout=10)
         raise
+
+
+def launch():
+    if '--offline' in sys.argv:
+        os.environ['CYBERRAG_OFFLINE']='1'
+        return None
+    if '--cpu' not in sys.argv and (ROOT/'runtime/v5/qwen4.gguf').exists():
+        try:
+            return start(large=True)
+        except (RuntimeError,OSError) as error:
+            print('4B unavailable; attempting CPU profile:',error,flush=True)
+    return start()
 
 
 if __name__=='__main__':
     import uvicorn
-    server = None if '--offline' in sys.argv else start()
+    server=launch()
     try:
         uvicorn.run('app:app',host='127.0.0.1',port=8765)
     finally:
         if server:
             server.terminate()
+            server.wait(timeout=10)
