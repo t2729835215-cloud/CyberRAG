@@ -1,0 +1,132 @@
+{
+  "sha256": "dbd6b36d442a5996df281f4409d2e857bf50bec469681820db4e9d43d65fd344",
+  "smoke": [
+    {
+      "answer": "先看看二维码有没有被另一张贴纸盖住。美国联邦贸易委员会收到过停车计费器上的原码被覆盖的报告。看不准就先别打开，改用自己熟悉的停车服务官网查询缴费方式。 [1]",
+      "sources": [
+        {
+          "id": "D001",
+          "title": "停车缴费牌上的二维码，扫出来就能直接付款吗？",
+          "text": "先看看二维码有没有被另一张贴纸盖住。美国联邦贸易委员会收到过停车计费器上的原码被覆盖的报告。手机显示网址预览时，先核对运营方的网址，特别留意拼错或调换的字母。看不准就先别打开，改用自己熟悉的停车服务官网查询缴费方式。",
+          "source": "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information",
+          "score": 0.9199
+        }
+      ],
+      "mode": "Qwen3 · 证据选句",
+      "prompt_tokens": 202
+    },
+    {
+      "answer": "查询模拟内规「备份恢复」还需要确认：校验或演练状态（如演练通过、校验失败）。请补充这些条件。",
+      "sources": [],
+      "mode": "补充条件"
+    },
+    {
+      "answer": "本组织模拟制度(非外部标准):备份恢复。订单库:校对订单总额;核心交易:目标恢复时间为1小时;本地快照:确认快照所属卷。当前状态为演练通过,应经业务签收后安排切换。将判断依据和经办人记入恢复工单。前三项是常规要求,不构成放行许可;暂停或禁止决定优先。 [1]",
+      "sources": [
+        {
+          "id": "P1-1111",
+          "title": "模拟内规·备份恢复｜订单库 / 核心交易 / 本地快照 / 演练通过",
+          "text": "本组织模拟制度(非外部标准):备份恢复。订单库:校对订单总额;核心交易:目标恢复时间为1小时;本地快照:确认快照所属卷。当前状态为演练通过,应经业务签收后安排切换。将判断依据和经办人记入恢复工单。前三项是常规要求,不构成放行许可;暂停或禁止决定优先。",
+          "source": "课程原创模拟制度；框架背景：https://www.nist.gov/cyberframework",
+          "score": 1.0
+        }
+      ],
+      "mode": "模拟内规 · 四项核对原文"
+    }
+  ],
+  "v2": {
+    "all": {
+      "n": 35,
+      "accuracy": 0.5428571428571428,
+      "citation_f1": 0.8163265306122449,
+      "wrong_source": 0.09090909090909091,
+      "refusal": 0.37142857142857144,
+      "generated": 12
+    },
+    "policy": {
+      "n": 15,
+      "accuracy": 0.5333333333333333,
+      "citation_f1": 0.6666666666666666,
+      "wrong_source": 0.1111111111111111,
+      "refusal": 0.4,
+      "generated": 1
+    },
+    "general": {
+      "n": 12,
+      "accuracy": 0.3333333333333333,
+      "citation_f1": 1.0,
+      "wrong_source": 0.0,
+      "refusal": 0.0,
+      "generated": 10
+    },
+    "incomplete": {
+      "n": 4,
+      "accuracy": 1.0,
+      "citation_f1": 0.0,
+      "wrong_source": 0.0,
+      "refusal": 1.0,
+      "generated": 0
+    },
+    "outside": {
+      "n": 4,
+      "accuracy": 0.75,
+      "citation_f1": 0.0,
+      "wrong_source": 1.0,
+      "refusal": 0.75,
+      "generated": 1
+    },
+    "modes": {
+      "证据不足": 13,
+      "生成校验未通过 · 证据摘录": 10,
+      "Qwen3 · RAG": 12
+    }
+  },
+  "v3": {
+    "all": {
+      "n": 35,
+      "accuracy": 0.4857142857142857,
+      "citation_f1": 0.6153846153846154,
+      "wrong_source": 0.0,
+      "refusal": 0.6571428571428571,
+      "generated": 10
+    },
+    "policy": {
+      "n": 15,
+      "accuracy": 0.13333333333333333,
+      "citation_f1": 0.23529411764705882,
+      "wrong_source": 0.0,
+      "refusal": 0.8666666666666667,
+      "generated": 0
+    },
+    "general": {
+      "n": 12,
+      "accuracy": 0.5833333333333334,
+      "citation_f1": 0.9090909090909091,
+      "wrong_source": 0.0,
+      "refusal": 0.16666666666666663,
+      "generated": 10
+    },
+    "incomplete": {
+      "n": 4,
+      "accuracy": 1.0,
+      "citation_f1": 0.0,
+      "wrong_source": 0.0,
+      "refusal": 1.0,
+      "generated": 0
+    },
+    "outside": {
+      "n": 4,
+      "accuracy": 1.0,
+      "citation_f1": 0.0,
+      "wrong_source": 0.0,
+      "refusal": 1.0,
+      "generated": 0
+    },
+    "modes": {
+      "补充条件": 17,
+      "模拟内规 · 四项核对原文": 2,
+      "Qwen3 · 证据选句": 10,
+      "证据不足": 6
+    }
+  }
+}

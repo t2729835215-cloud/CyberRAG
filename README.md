@@ -4,6 +4,14 @@
 
 ![本地首页](demo.png)
 
+## V3：日常防护与制度追问
+
+- 首页使用“换一组问题”浏览新例子，点击回答的 `[1]` 展开原文。`resources/defense.jsonl` 新增 25 条中文改写，逐条附 FTC、Apple 或 Google 的来源链接。原 5,420 条与原始稀疏索引不变，V3 额外加载 25 条，总计 5,445 条。
+- 试问“模拟内规：订单库、核心交易、本地快照”，再补充“演练通过”。制度分支匹配四项标签及同义词，不完整或有歧义会追问，匹配后展示原文。词表使用 `make_data.py` 中的 `ASK`，因此旧制度题只能作为开发数据。
+- 科普分支用 [BGE-small-zh-v1.5 的 ONNX 量化版](https://huggingface.co/Xenova/bge-small-zh-v1.5) 对 45 篇科普的标题和全文编码，按语义相似度与字词重合度排序。Qwen 返回句子编号而非事实改写，程序保留限制句，编号无效就展示全文。即使句子完全来自原文，也可能选错文档或丢失语境。
+- `setup_bge.py` 将固定版本的权重和词表下载到 `runtime/bge` 并核验。未安装 BGE 时直接执行 `run.py` 会走 V2；`start.bat` 会自动补齐 BGE 文件。已安装 V2 的用户请先升级 `requirements.txt` 中的依赖，建议使用独立虚拟环境。
+- V3 对照实验：停止 Demo 后运行 `python evaluate_holdout.py`。以 `tests/holdout.jsonl` 的固定摘要检查 35 道独立生成的新题，运行 V2 与 V3 两个完整系统，结果写到 `results/holdout.jsonl` 和 `results/holdout.json`。其中 `generated` 仅统计模式以 Qwen 开头的响应；V3 对应选句，非自由生成。新题不覆盖新增 25 条科普，另有一条新增文档的接口冒烟测试。
+
 ## Windows x64 复现
 
 建议 Python 3.10.9，至少 4 GB 可用内存，2 GB 可用磁盘，含 `curl.exe`。第一次安装需联网访问 PyPI、GitHub 和 Hugging Face。以下在项目目录用 cmd 执行：
@@ -15,6 +23,7 @@ python -m pip install -r requirements.txt
 python make_data.py
 python indexer.py
 python -S setup_model.py
+python -S setup_bge.py
 python run.py
 ```
 

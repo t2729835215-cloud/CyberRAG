@@ -17,6 +17,7 @@ def main():
     from fastapi.testclient import TestClient
     from app import app,engine
     assert isinstance(engine,Hybrid)
+    engine.flexible=False  # reproduce frozen V3 rather than V3.1
     client=TestClient(app)
     samples=client.get('/examples').json()
     assert len(samples)==25
