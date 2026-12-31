@@ -2,7 +2,16 @@
 
 课程方向 01 NLP。围绕备份恢复、数据分级流转、日志留存、权限复核、终端更新，把**教学模拟制度**与**通用防御科普**分开检索。数据和推理都留在本机，不需要云端 API Key。模拟制度中的数字不能作为合规依据。
 
-![本地首页](demo-v6.png)
+![本地首页](demo-v7.png)
+
+## V7：实验看板与多文件问答
+
+1. 启动后打开 [问答页](http://127.0.0.1:8765)，点击右上角的 [实验看板](http://127.0.0.1:8765/dashboard)。五个视图只读取 `results/` 的离线汇总 JSON，不收集对话。不同实验不要合并计分。
+2. 点击“文档问答”，按住 Ctrl 同时选择 `examples/备份计划.txt` 和 `examples/日志规范.md`，提问“异地备份时间和日志归档周期分别是什么？”。点击编号核对各文件第 3 行。示例为教学虚构资料。
+3. 每次选择 1–5 份不同名的文件，每份 ≤2 MiB，合计 ≤6 MiB，单份仍有下述 V5 解析限制。每轮携带全部文件，在本机内存中解析。多文件模式最多展示 5 段，每份最多 2 段；不交给聊天模型生成综合结论。一次只选一份时沿用 V5 检索。`POST /ask` 的 `documents` 为 `[{"name":"文件名.txt","data":"纯Base64"}]`，不能与旧的 `document` 同用。
+4. `python evaluate_multi.py` 复现 24 题文件检索比较，`python -m unittest -v test_multi test_personal test_documents test_v3` 运行 16 项测试，`python check_web.py` 检查浏览器与接口。详见报告第 10 节。多文件查询仍有多引无关文件的风险，请逐条核对。
+
+![实验看板](dashboard-v7.png)
 
 ## V6：公共科普检索模式
 
@@ -15,7 +24,7 @@
 ## V5：本地文档与会话管理
 
 - 完成下方 Windows 安装流程后，可另运行 `python setup_v5.py` 安装 [Qwen3-4B Q4_K_M](https://huggingface.co/Qwen/Qwen3-4B-GGUF) 与 llama.cpp Vulkan 运行器，需约 2.6 GB 额外空间。已下载 4B 时，双击 `start.bat` 或运行 `python run.py` 优先将 18 层放到 Vulkan0 上，失败时尝试 CPU 小模型。`python run.py --cpu` 强制长窗口配置；`python run.py --offline` 仅检索。模型不随 Git 或压缩包分发。
-- 点击“文档问答”选择 **一份** TXT、MD 或有文字层的 PDF（≤2 MiB、≤10 万字符、≤300 块、PDF ≤50 页；不支持加密和纯扫描 PDF）。每次提问把该文件发送至本机 FastAPI 重新解析。文档采用关键词初筛、BGE 重排，直接返回至多 3 段原文和行号或页码，不转发给聊天模型，不混用公共知识库。仅处理可信文件，不建议输入秘密或个人敏感信息。
+- V5 的单文件路径支持选择 **一份** TXT、MD 或有文字层的 PDF（≤2 MiB、≤10 万字符、≤300 块、PDF ≤50 页；不支持加密和纯扫描 PDF）。每次提问把该文件发送至本机 FastAPI 重新解析。文档采用关键词初筛、BGE 重排，直接返回至多 3 段原文和行号或页码，不转发给聊天模型，不混用公共知识库。仅处理可信文件，不建议输入秘密或个人敏感信息。
 - 会话支持新建、切换、改名和删除。默认刷新即清空；点击“仅内存”可选择将普通会话明文存到该浏览器。文档会话不写入 localStorage；“清空对话”保留当前文件，“删除”移除会话。共享设备不要开持久化。不要将此服务暴露到公网。
 - 停止服务后 `python compare_profiles.py` 运行两种部署配置的 16 题对照；结果在 `results/profiles.json`。`python -m unittest -v test_documents test_personal test_v3` 运行 13 项接口、解析和检索测试。`python check_web.py` 在临时端口运行，标准路径的 Chrome 存在时也验证文档引用与浏览器保存隔离。
 
@@ -24,7 +33,7 @@
 首页 `/library` 包含 50 条可按分类及标题搜索的推荐题，来自 `resources/defense.jsonl` 和 `resources/guide.jsonl`。所有推荐题均附官方来源；50 个标题精确匹配检查只验证入口映射。加上原有 5,420 条，共 5,470 条。制度查询请先试“模拟内规：订单库、核心交易，能否恢复？”，再点“本地快照”“校验失败”。条件冲突时可点选一个状态或输入“更正为……”；不同场景建议先清空对话。
 
 - `python evaluate_dialogues.py`：重现 30 组制度对话的冻结 V3.1/V4 对比，不调用生成模型。V4 全程正确 24/30，V3.1 为 15/30。`results/dialogues.jsonl` 有完整轨迹。测试后增加的权限冲突修补在比较时关闭。
-- `python check_web.py`：检查 50 条标题、三轮补答与冲突回归；如安装了标准路径的 Windows Chrome，会用隔离配置重建桌面和 [390 像素窄屏截图](demo-v6-narrow.png)。模拟视口不是手机真机。
+- `python check_web.py`：检查 50 条标题、三轮补答与冲突回归；如安装了标准路径的 Windows Chrome，会用隔离配置重建桌面和 [390 像素窄屏截图](demo-v7-narrow.png)。模拟视口不是手机真机。
 - `dialogue.py` 包含 V4 的字段识别与多轮逻辑。首轮推荐题可用 `GET /library` 获取，`POST /ask` 的 `suggestions` 为可点击补充条件，`missing` 下标 0–3 对应各类制度的四项要求。
 
 ## V3.1（历史版本）：日常防护与制度追问

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f9fa">
-<title>CyberRAG V5 · 网络安全防御知识问答</title>
+<title>CyberRAG V7 · 网络安全防御知识问答</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#142d37;--soft:#58717a;--line:#dce7e8;--green:#007568;--width:880px}
@@ -42,13 +42,16 @@ footer{padding:10px 20px max(14px,env(safe-area-inset-bottom));background:linear
 dialog{width:min(92%,420px);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px}dialog::backdrop{background:#142d3755}dialog h2{margin:0 0 14px;font-size:19px}dialog button:last-child{float:right}input[type=checkbox]{accent-color:var(--green)}
 @media(max-width:680px){.tools{flex-wrap:wrap;gap:4px;padding:6px 12px}.tools select{flex-basis:calc(100% - 100px)}.tools button{padding:5px 8px}#clear{margin-right:auto}#runtime{white-space:normal;overflow-wrap:anywhere;line-height:1.4;max-height:none;text-align:right}.brand{font-size:17px}.bar{gap:5px}#count{font-size:11px}}
 #profile{font:inherit;font-size:13px;background:#effaf7;border:1px solid #abd5cc;border-radius:10px;padding:7px;color:var(--green);max-width:130px}#profile[hidden]{display:none}
+header{flex-wrap:wrap}#runtime{margin-left:auto}#dashboard{background:var(--green);color:white;font-weight:600;text-decoration:none;padding:6px 14px;border-radius:10px}#dashboard:hover{background:#005c52}
+#filename{font-size:13px;color:var(--green);text-align:center;overflow-wrap:anywhere}#names{white-space:pre-line;max-height:6em;overflow:auto;color:var(--soft)}#toggleNames{display:none}
+@media(max-width:680px){#runtime{order:1;flex-basis:100%;max-width:100%;text-align:center}#toggleNames{display:inline;text-decoration:underline;margin-left:8px}#toggleNames[aria-expanded=false]+#names{display:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 5.5 4.8 9.3 8.5 11 3.7-1.7 8.5-5.5 8.5-11V5.5Z"/><path d="m8.5 11.8 2.3 2.3 4.9-5"/></symbol></svg>
 <div id="app">
-<header><div class="brand"><div class="mark"><svg aria-hidden="true"><use href="#shield"/></svg></div><div>Cyber<span>RAG</span> V6</div><small>防御知识库</small></div>
-<span id="runtime">正在读取运行信息…</span></header>
+<header><div class="brand"><div class="mark"><svg aria-hidden="true"><use href="#shield"/></svg></div><div>Cyber<span>RAG</span> V7</div><small>防御知识库</small></div>
+<span id="runtime">正在读取运行信息…</span><a id="dashboard" href="/dashboard" target="_blank" rel="noopener">实验看板</a></header>
 <nav class="tools" aria-label="会话管理"><button id="new">＋ 新建会话</button><select id="sessions" aria-label="切换会话"></select><button id="rename">改名</button><button id="remove">删除</button>
 <button id="clear">清空对话</button><button id="privacy" aria-haspopup="dialog">仅内存</button></nav>
 <dialog id="settings" aria-labelledby="settingsTitle"><h2 id="settingsTitle">本机会话记录</h2>
@@ -57,7 +60,7 @@ dialog{width:min(92%,420px);color:var(--ink);border:1px solid var(--line);border
 <p>文档及文档会话始终仅在内存中。关闭保存会清除本机副本，当前页面的对话不受影响。</p>
 <button id="wipe">清除本机记录并关闭保存</button><button id="done">完成</button></dialog>
 <main>
-<section id="documentNote" class="wrap" hidden><h2>文档问答</h2><p>围绕这份文档提问，点击引用编号查看原文与位置。</p><p>每次提问仅将文件随问题发送到本服务。删除会话或刷新页面即释放文档。</p></section>
+<section id="documentNote" class="wrap" hidden><h2>文档问答</h2><p>围绕所选文档提问，点击引用编号查看原文与位置。</p><p>每次提问仅将文件随问题发送到本服务。删除会话或刷新页面即释放文档。</p></section>
 <section class="wrap" id="welcome">
 <div class="radar" aria-hidden="true"><div class="mark"><svg><use href="#shield"/></svg></div></div>
 <h1>网络安全<span>防御知识问答</span></h1>
@@ -74,16 +77,21 @@ dialog{width:min(92%,420px);color:var(--ink);border:1px solid var(--line);border
 </div><p id="empty" role="status" hidden>没有匹配的问题，换个关键词或直接在下方提问。</p></section>
 <section class="wrap" id="thread" role="log" aria-label="问答记录"></section>
 </main>
-<footer><div class="wrap"><p id="filename" style="overflow-wrap:anywhere;max-height:4em;overflow:auto;margin:0" hidden></p><input type="file" id="file" accept=".txt,.md,.pdf" hidden><form autocomplete="off"><textarea rows="1" aria-label="输入问题" placeholder="输入你的安全防御问题…"></textarea>
-<div class="bar"><button type="button" id="attach" title="选择 TXT、MD 或 PDF（≤2 MiB），新开独立会话">文档问答</button><select id="profile" aria-label="公共知识检索模式" title="标准：70 篇科普重排；快速：跳过重排；扩展库：95 篇科普重排"><option value="standard">标准 · 70 篇</option><option value="fast">快速 · 70 篇</option><option value="expanded">扩展 · 95 篇</option></select><span id="count">新对话</span><span class="keys">Enter 发送 · Shift + Enter 换行</span><button id="send" disabled aria-label="发送问题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" stroke-width="2.3"/></svg></button></div></form>
-<p>TXT / MD / PDF ≤ 2 MiB · 选文件新开会话，仅内存使用。请勿输入密码或密钥。</p></div></footer>
+<footer><div class="wrap"><div id="filename" hidden><span id="fileCount"></span><button id="toggleNames" aria-controls="names" aria-expanded="true">收起文件名</button><div id="names"></div></div><input type="file" id="file" multiple accept=".txt,.md,.pdf" hidden><form autocomplete="off"><textarea rows="1" aria-label="输入问题" placeholder="输入你的安全防御问题…"></textarea>
+<div class="bar"><button type="button" id="attach" title="一次选择 1–5 份不同名的 TXT、MD 或 PDF，每份 ≤2 MiB，合计 ≤6 MiB，新开独立会话">文档问答</button><select id="profile" aria-label="公共知识检索模式" title="标准：70 篇科普重排；快速：跳过重排；扩展库：95 篇科普重排"><option value="standard">标准 · 70 篇</option><option value="fast">快速 · 70 篇</option><option value="expanded">扩展 · 95 篇</option></select><span id="count">新对话</span><span class="keys">Enter 发送 · Shift + Enter 换行</span><button id="send" disabled aria-label="发送问题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" stroke-width="2.3"/></svg></button></div></form>
+<p>TXT / MD / PDF · 1–5 份，文件名不重复，每份 ≤ 2 MiB，合计 ≤ 6 MiB。选文件新开会话，仅内存使用。请勿输入密码或密钥。</p></div></footer>
 </div>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
 const main=$('main'), welcome=$('#welcome'), thread=$('#thread'), input=$('textarea'), form=$('form');
 const picker=$('#sessions'), save=$('#save'), storageKey='CyberRAG.v5.chats';
-let sessions=[],current,active=null;
+let sessions=[],current,active=null,reading=null;
+function showNames(open){
+  $('#toggleNames').setAttribute('aria-expanded',String(open));
+  $('#toggleNames').textContent=open?'收起文件名':'展开文件名';
+}
+$('#toggleNames').onclick=()=>showNames($('#toggleNames').getAttribute('aria-expanded')!=='true');
 function session(doc=null,title='',records=[]){return {doc,title,records,draft:''};}
 function persist(){
   try{
@@ -106,6 +114,7 @@ function updatePicker(){
   $('#privacy').textContent=save.checked?'本机保存中':'仅内存';
 }
 function display(s){
+  cancelReading();
   if(current) current.draft=input.value;
   if(active){active.abort();active=null;}
   current=s;input.value=s.draft;
@@ -114,7 +123,10 @@ function display(s){
   $('#documentNote').hidden=!s.doc||!!s.records.length;
   $('#profile').hidden=!!s.doc;
   $('#filename').hidden=!s.doc;
-  $('#filename').textContent=s.doc?`仅内存 · ${s.doc.name}`:'';
+  const files=s.doc?.files||[];
+  $('#fileCount').textContent=s.doc?`仅内存 · 已选 ${files.length} 份文件`:'';
+  $('#names').textContent=files.map(f=>f.name).join('\n');
+  showNames(files.length<2||!matchMedia('(max-width:680px)').matches);
   for(const [i,{question,result}] of s.records.entries()){
     const reply=render(result);
     if(i<s.records.length-1)reply.querySelector('.suggestions')?.remove();
@@ -138,7 +150,7 @@ function refresh(){
   input.style.height='auto';
   input.style.height=input.scrollHeight+'px';
   $('#profile').disabled=!!active;
-  $('#send').disabled=!!active || !input.value.trim();
+  $('#send').disabled=!!reading || !!active || !input.value.trim();
   const rounds=current.records.length;
   $('#count').textContent=active?'正在检索…':rounds?`已完成 ${rounds} 轮对话`:'新对话';
   input.placeholder=rounds?'继续追问…':current.doc?'针对文档提问…':'输入你的安全防御问题…';
@@ -171,7 +183,7 @@ function render({answer,sources,mode,suggestions}){
       const line=s.line_start??s.start_line??s.line;
       const end=s.line_end??s.end_line;
       const page=s.page??s.page_number;
-      const location=[s.source||current.doc.name,s.location,page!=null?`第 ${page} 页`:'',line!=null?`第 ${line}${end!=null&&end!==line?'–'+end:''} 行`:''].filter(Boolean);
+      const location=[s.source||s.filename||current.doc.name,s.location,page!=null?`第 ${page} 页`:'',line!=null?`第 ${line}${end!=null&&end!==line?'–'+end:''} 行`:''].filter(Boolean);
       credit.append([...new Set(location)].join(' · '),score);
     }else credit.append(sourceLabel(s.source),score);
     item.append(node('summary','',`[${i+1}] ${s.title||'参考资料'}`),node('p','',s.text),credit);
@@ -205,7 +217,7 @@ function render({answer,sources,mode,suggestions}){
   return box;
 }
 async function ask(question){
-  if(active||!question) return;
+  if(reading||active||!question) return;
   const request=new AbortController();
   active=request;
   thread.querySelector('.suggestions')?.remove();
@@ -218,7 +230,7 @@ async function ask(question){
   let message='无法连接服务，请检查网络后重试。';
   try{
     const payload={question,history:historyFor(current),profile:$('#profile').value};
-    if(current.doc)payload.document=current.doc;
+    if(current.doc)payload.documents=current.doc.files;
     const response=await fetch('/ask',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:request.signal});
     if(!response.ok){
       const error=await response.json().catch(()=>null);
@@ -315,20 +327,46 @@ save.onchange=persist;
 $('#wipe').onclick=()=>{save.checked=false;persist();};
 const fileInput=$('#file'),attach=$('#attach');
 attach.onclick=()=>fileInput.click();
-fileInput.onchange=()=>{
-  const file=fileInput.files[0];fileInput.value='';
-  if(!file)return;
-  if(!/\.(txt|md|pdf)$/i.test(file.name)||!file.size||file.size>2*1024*1024){
-    alert('请选择非空的 TXT、MD 或 PDF 文件，大小不超过 2 MiB。');return;
+function cancelReading(){
+  if(!reading)return;
+  const reader=reading;
+  reading=null;
+  reader.abort();
+  attach.disabled=false;attach.textContent='文档问答';
+  refresh();
+}
+fileInput.onchange=async()=>{
+  const files=Array.from(fileInput.files);fileInput.value='';
+  if(!files.length)return;
+  cancelReading();
+  const MiB=1024*1024;
+  if(files.length>5)return alert('一次请选择 1–5 份文档。');
+  if(files.some(f=>!/^.+\.(txt|md|pdf)$/i.test(f.name)||!f.size||f.size>2*MiB))
+    return alert('请选择非空的 TXT、MD 或 PDF 文件，每份不超过 2 MiB。');
+  if(files.reduce((total,f)=>total+f.size,0)>6*MiB)return alert('文件合计不能超过 6 MiB。');
+  if(new Set(files.map(f=>f.name.trim().normalize().toLowerCase())).size!==files.length)
+    return alert('文件名重复，请改名后重新选择。');
+  const reader=reading=new FileReader(),documents=[];
+  attach.disabled=true;attach.textContent='读取中…';refresh();
+  try{
+    for(const file of files){
+      const data=await new Promise((resolve,reject)=>{
+        reader.onload=()=>resolve(reader.result?.split(',')[1]);
+        reader.onerror=reader.onabort=()=>reject(Error());
+        reader.readAsDataURL(file);
+      });
+      if(reading!==reader)return;
+      if(!data)throw Error();
+      documents.push({name:file.name,data});
+    }
+  }catch{
+    if(reading===reader)alert('无法读取所选文件，请重新选择。');
+    return;
+  }finally{
+    if(reading===reader)cancelReading();
   }
-  const reader=new FileReader();attach.disabled=true;attach.textContent='读取中…';
-  reader.onloadend=()=>{
-    attach.disabled=false;attach.textContent='文档问答';
-    const data=reader.result?.split(',')[1];
-    if(!data){alert('无法读取文件，请重新选择。');return;}
-    create({name:file.name,data});
-  };
-  reader.readAsDataURL(file);
+  const name=files.length===1?files[0].name:`${files[0].name} 等 ${files.length} 份`;
+  create({name,files:documents});
 };
 fetch('/runtime').then(r=>r.ok?r.json():null).then(info=>{
   if(typeof info?.model!=='string'||typeof info.backend!=='string')throw Error();

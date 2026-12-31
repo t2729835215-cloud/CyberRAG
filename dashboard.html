@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f9fa">
+<title>CyberRAG V7 · 实验对比</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}
+:root{--ink:#142d37;--soft:#58717a;--line:#dce7e8;--green:#007568}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#dcf4ef99,transparent 620px),#f6f9fa;color:var(--ink);font:15px/1.65 system-ui,'PingFang SC','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums;min-height:100vh}
+header,.row,.brand,nav,.metric,.track{display:flex;align-items:center;gap:10px}
+header,.row,.metric{justify-content:space-between}header{background:#ffffffdb;border-bottom:1px solid var(--line);padding:15px clamp(16px,5vw,80px)}
+.brand{font-size:20px;letter-spacing:-.5px}.brand span,a,.kicker{color:var(--green)}.brand svg{background:linear-gradient(145deg,#129c87,#006559);border-radius:11px;padding:7px;width:36px;height:36px;stroke:white;stroke-width:2;fill:none}
+a{text-decoration:none;font-weight:600;font-size:14px}a:hover{text-decoration:underline}
+main{width:min(1110px,92%);margin:34px auto 60px}.row{flex-wrap:wrap}.kicker{font-size:12px;letter-spacing:2px;font-weight:750}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,36px);letter-spacing:.03em}h2{font-size:21px}h3{font-size:17px}p,small,footer{color:var(--soft)}p{font-size:14px;margin-top:5px}
+button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);background:white;border-radius:10px;padding:8px 16px}nav{padding:5px;background:#e5efef;border-radius:14px;gap:3px}nav button{background:none;border:0;color:var(--soft);font-weight:600;font-size:14px}button:hover{color:var(--green);background:#ffffff88}button[aria-pressed=true],#retry{background:var(--green);color:white;box-shadow:0 2px 6px #00756824}:focus-visible{outline:3px solid #21ac9a;outline-offset:3px}
+section,#status{margin-top:26px}label{font-size:14px;color:var(--soft)}select{margin-left:8px;color:var(--ink);font-weight:600}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+article,.box{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 4px 16px #194b5609}article{--accent:#3869bf}article:nth-child(2){--accent:var(--green)}article:nth-child(3){--accent:#8750b5}article h3{color:var(--accent)}article h3:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:8px}article .row{padding-bottom:15px;border-bottom:1px solid var(--line)}
+.metric{color:var(--soft);font-size:14px;margin-top:13px}.metric strong{font-size:17px;color:var(--ink)}[data-metric=accuracy] strong{font-size:28px;color:var(--accent)}.track{height:6px;background:#edf2f4;border-radius:6px;margin-top:5px;overflow:hidden}.track i{height:100%;background:var(--accent);border-radius:inherit}
+#tradeoff{background:#e1f5ef;color:#154e47;padding:15px 20px;border-radius:14px;border-left:4px solid var(--green)}.box{margin-top:18px}.scroll{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{text-align:right;padding:12px;border-bottom:1px solid var(--line)}thead{background:#f4f8f9;color:var(--soft)}th:first-child{text-align:left}tbody tr:last-child>*{border:0}tbody tr:hover{background:#f4fbfa}footer{font-size:13px;margin-top:22px}#error{color:#a43624;margin-right:12px}
+@media(max-width:850px){.cards{grid-template-columns:1fr;gap:12px}article,.box{padding:16px}article{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}article .row{grid-column:1/-1}[data-metric=accuracy] strong{font-size:17px}main{margin-top:20px}nav{width:100%}nav button{flex:1;padding:9px 0}}
+@media(max-width:540px){.metric{align-items:start;gap:0;flex-direction:column}[data-metric=accuracy] strong,.metric strong{font-size:20px}section{margin-top:18px}select{padding:7px 10px}label{width:100%;display:flex;align-items:center;justify-content:space-between}select{flex:1}td,th{padding:10px 8px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 14v-3m4 5V7m4 7V9"/></svg><b>Cyber<span>RAG</span></b></div><a href="/">← 返回问答</a></header>
+<main>
+<div class="row"><div><div class="kicker">V7 / 实验记录</div><h1>实验对比</h1></div>
+<nav aria-label="实验视图" hidden><button data-view="faq" aria-pressed="true">单轮 FAQ</button><button data-view="multi">多文档</button><button data-view="dialogues">多轮</button><button data-view="states">制度</button><button data-view="profiles">性能</button></nav></div>
+<div id="status" role="status"><span id="loading">正在读取实验结果…</span><span id="error"></span><button id="retry" hidden>重新加载</button></div>
+<section id="faq" hidden>
+<div class="row"><div><h2 id="scope"></h2><p id="boundary"></p></div><label>题目分组<select id="group"></select></label></div>
+<div class="cards" id="modes"></div><div id="tradeoff" role="status"></div>
+<div class="box"><h3>结果明细</h3><div id="details"></div>
+<p>严格正确：正例须命中来源且答案包含全部要点，负例须不引用。错引率以有引用题为分母，误答率以负例为分母。无正例时引用 F1 不可比；分母为零或缺少观测值显示“—”。</p>
+<p>比例条满格为 100%；耗时条按当前分组中最慢的中位数缩放。耗时包含拒答，另列仅有引用题的中位数。</p></div>
+</section>
+<section id="multi" hidden><h2>多文档联合检索</h2><p>12 份模拟文件，24 道题。严格正确需文件集合完全一致，且原文片段包含全部标注短语。对照组混合所有文件取前三段；V7 按文件召回并去重，最多五段。耗时仅计检索，不含文件解析。</p></section>
+<section id="dialogues" hidden><h2>多轮对话</h2><p>终轮命中按目标明确的对话统计，字段与提前引用按待补充轮次统计。全程字段正确按整段对话计数，不等同于终轮命中。</p></section>
+<section id="states" hidden><h2>制度问答</h2><p>两个测试集分别报告。制度题看来源命中与引用 F1，信息不全题看澄清和直接作答，不合并计算准确率。</p></section>
+<section id="profiles" hidden><h2>模型性能</h2><p>独立的小样本运行摘要。加载与作答耗时均以秒计，作答中位数仅统计已作答题。后端和上下文配置不同，不宜归因为模型大小，也不与 FAQ 盲测直接比较。</p></section>
+<footer>各视图来自独立实验，不汇总为总分。V7 为仪表盘版本，参评版本见各视图。</footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const modes=['V5','V6-fixed','V6-expanded'];
+const groups={all:'全部盲测',core:'核心知识',guide:'使用指南',defense:'安全防御',outside:'范围外',near:'近似干扰',dev16:'开发集（调参用）'};
+const dash='—';
+const pct=x=>Number.isFinite(x)?(100*x).toFixed(1)+'%':dash;
+const ratio=(a,b)=>b>0?a/b:null;
+const count=(a,b)=>b>0?`${a} / ${b}`:dash;
+const ms=x=>Number.isFinite(x)?x.toFixed(1)+' ms':dash;
+const f1=(n,v)=>n>0?pct(v):'不可比';
+function add(parent,tag,text,cls){
+  const el=document.createElement(tag);
+  if(text!=null)el.textContent=text;
+  if(cls)el.className=cls;
+  parent.append(el);return el;
+}
+function table(parent,title,columns,rows){
+  const box=title?add(parent,'div',null,'box'):parent;
+  if(title)add(box,'h3',title);
+  const scroll=add(box,'div',null,'scroll');scroll.tabIndex=0;
+  const t=add(scroll,'table');t.setAttribute('aria-label',title||'结果明细');
+  const tr=add(add(t,'thead'),'tr');
+  columns.forEach(c=>add(tr,'th',c).scope='col');
+  const body=add(t,'tbody');
+  for(const row of rows){
+    const line=add(body,'tr');
+    add(line,'th',row[0]).scope='row';
+    row.slice(1).forEach(v=>add(line,'td',v??dash));
+  }
+}
+function metric(card,key,label,value,share){
+  const block=add(card,'div');block.dataset.metric=key;
+  const line=add(block,'div',null,'metric');
+  add(line,'span',label);add(line,'strong',value);
+  const track=add(block,'div',null,'track');track.setAttribute('aria-hidden','true');
+  if(Number.isFinite(share))add(track,'i').style.width=Math.min(100,Math.max(0,share*100))+'%';
+  else track.style.visibility='hidden';
+}
+function renderFAQ(faq){
+  const key=$('#group').value;
+  const rows=modes.map(m=>faq[m][key]);
+  const [base,fixed,expanded]=rows;
+  const max=Math.max(...rows.map(r=>r.median_ms));
+  $('#scope').textContent=`${groups[key]} · ${base.n} 题`;
+  $('#boundary').textContent=`${base.positive} 道正例，${base.n-base.positive} 道负例。`+(key==='dev16'?'开发集不计入盲测。':'三种模式使用相同盲测题，开发集另列。');
+  $('#modes').replaceChildren();$('#details').replaceChildren();
+  rows.forEach((r,i)=>{
+    const card=add($('#modes'),'article');card.dataset.mode=modes[i];
+    const head=add(card,'div',null,'row');add(head,'h3',modes[i]);add(head,'small',['基线 · 70 篇','重排 · 70 篇','扩库 · 95 篇'][i]);
+    const acc=ratio(r.strict,r.n),wrong=ratio(r.wrong_id,r.cited),negative=ratio(r.unsupported_answer,r.n-r.positive);
+    metric(card,'accuracy','严格准确率 ↑',pct(acc),acc);
+    metric(card,'citation_f1','引用 F1 ↑',f1(r.positive,r.citation_f1),r.positive?r.citation_f1:null);
+    metric(card,'wrong_source','错引率 ↓',pct(wrong),wrong);
+    metric(card,'unsupported_answer','负例误答率 ↓',pct(negative),negative);
+    metric(card,'median_ms','耗时中位数 ↓',ms(r.median_ms),r.median_ms==null?null:ratio(r.median_ms,max));
+  });
+  const delta=(v,u)=>v===0?'不变':(v>0?'增加':'减少')+Math.abs(v).toFixed(u==='题'?0:1)+' '+u;
+  const time=[base,fixed].every(r=>Number.isFinite(r.median_ms))?'，耗时中位数'+delta(fixed.median_ms-base.median_ms,'ms'):'';
+  $('#tradeoff').textContent=`同库重排：V6-fixed 相比 V5，严格正确数${delta(fixed.strict-base.strict,'题')}${time}。扩库后，相比 V6-fixed，引用题数${delta(expanded.cited-fixed.cited,'题')}，严格正确数${delta(expanded.strict-fixed.strict,'题')}。`;
+  table($('#details'),'', ['模式','严格正确 / 总题','引用命中 / 正例','错引 / 引用','误答 / 负例','拒答率','有引用耗时中位数'],rows.map((r,i)=>[modes[i],count(r.strict,r.n),count(r.correct_id,r.positive),count(r.wrong_id,r.cited),count(r.unsupported_answer,r.n-r.positive),pct(ratio(r.n-r.cited,r.n)),r.cited?ms(r.median_cited_ms):dash]));
+}
+const versions=data=>Object.entries(data).filter(([k])=>k!=='sha256');
+function renderOthers({dialogues,states,profiles,multidoc}){
+  for(const [key,title] of [['all','全部问题'],['multi','需要跨文件的题目'],['single','单文件题目'],['outside','无依据题目']]){
+    table($('#multi'),title,['策略','文件集合正确','严格正确','文件引用 F1','检索耗时中位数'],['pool','v7'].map(v=>{
+      const r=multidoc[v][key];
+      return [v==='pool'?'混合排序':'V7 联合检索',count(r.exact_files,r.n),count(r.strict,r.n),pct(r.citation_f1),ms(r.median_ms)];
+    }));
+  }
+  const d=versions(dialogues);
+  table($('#dialogues'),'终轮与待补充轮次',['版本','终轮命中 / 完整对话','终轮错引','字段正确 / 待补充轮','提前引用 / 待补充轮'],d.map(([v,r])=>[v,count(r.resolved,r.complete),r.wrong,count(r.fields_ok,r.pending),count(r.premature,r.pending)]));
+  table($('#dialogues'),'整段对话 · 计数',['版本','全程字段正确','信息不全时未引用','信息冲突时未引用'],d.map(([v,r])=>[v,r.end_to_end,r.incomplete_held,r.conflict_held]));
+  for(const [k,title] of [['holdout','留出集 · holdout'],['blind2','第二轮盲测 · blind2']]){
+    table($('#states'),title,['版本','命中 / 制度题','错引数','引用 F1','澄清 / 不全题','直接作答 / 不全题'],versions(states[k]).map(([v,r])=>[v,count(r.correct_id,r.policy_n),r.wrong_id,f1(r.policy_n,r.citation_f1),count(r.clarified,r.incomplete_n),count(r.incomplete_answered,r.incomplete_n)]));
+  }
+  table($('#profiles'),'运行配置与耗时',['模型','后端','上下文','加载（秒）','作答中位数（秒）'],profiles.map(r=>[r.model,r.backend,r.context,r.load_seconds,r.answered?r.median_answer_seconds:dash]));
+  table($('#profiles'),'样本覆盖',['模型','已作答 / 总题','选句数','严格正确 / 总题'],profiles.map(r=>[r.model,count(r.answered,r.n),r.selected,count(r.strict,r.n)]));
+}
+function show(view){
+  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==view);
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
+async function load(){
+  $('#loading').hidden=false;$('#error').textContent='';$('#retry').hidden=true;
+  try{
+    const res=await fetch('/api/experiments');
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    $('#group').replaceChildren();
+    for(const [key,label] of Object.entries(groups)){
+      const n=data.faq.V5[key].n;
+      add($('#group'),'option',`${label} · ${n} 题`).value=key;
+    }
+    $('#group').onchange=()=>renderFAQ(data.faq);
+    document.querySelectorAll('main>section:not(#faq)>.box').forEach(el=>el.remove());
+    renderFAQ(data.faq);renderOthers(data);
+    $('#status').hidden=true;$('nav').hidden=false;show('faq');
+  }catch(err){
+    $('#loading').hidden=true;$('#error').textContent='实验结果加载失败，请检查接口与数据格式。'+err.message;$('#retry').hidden=false;
+  }
+}
+$('#retry').onclick=load;load();
+</script>
+</body>
+</html>

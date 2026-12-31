@@ -1,0 +1,63 @@
+{
+  "sha256": "ce0dd5baaa4a5bfa7975c99be54b52320ce6f308223d69de4377d263c58fa76b",
+  "pool": {
+    "all": {
+      "n": 24,
+      "exact_files": 15,
+      "strict": 15,
+      "citation_f1": 0.8307692307692308,
+      "median_ms": 11.54
+    },
+    "single": {
+      "n": 8,
+      "exact_files": 6,
+      "strict": 6,
+      "citation_f1": 0.8888888888888888,
+      "median_ms": 12.84
+    },
+    "multi": {
+      "n": 12,
+      "exact_files": 5,
+      "strict": 5,
+      "citation_f1": 0.8085106382978723,
+      "median_ms": 11.95
+    },
+    "outside": {
+      "n": 4,
+      "exact_files": 4,
+      "strict": 4,
+      "citation_f1": null,
+      "median_ms": 0.17
+    }
+  },
+  "v7": {
+    "all": {
+      "n": 24,
+      "exact_files": 18,
+      "strict": 18,
+      "citation_f1": 0.9230769230769231,
+      "median_ms": 21.46
+    },
+    "single": {
+      "n": 8,
+      "exact_files": 5,
+      "strict": 5,
+      "citation_f1": 0.8421052631578947,
+      "median_ms": 21.5
+    },
+    "multi": {
+      "n": 12,
+      "exact_files": 9,
+      "strict": 9,
+      "citation_f1": 0.9491525423728814,
+      "median_ms": 21.95
+    },
+    "outside": {
+      "n": 4,
+      "exact_files": 4,
+      "strict": 4,
+      "citation_f1": null,
+      "median_ms": 0.27
+    }
+  }
+}

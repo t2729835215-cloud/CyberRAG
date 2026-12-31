@@ -16,6 +16,17 @@ frame.onload=async()=>{
       $('#profile').value='standard';$('#profile').dispatchEvent(new w.Event('change'));
       await until(()=>$('#category').options.length>1,'standard-list');
     }
+    const panel=d.createElement('iframe');panel.src=$('#dashboard').href;panel.hidden=true;d.body.append(panel);
+    await until(()=>panel.contentDocument?.querySelector('#group')?.options.length===7,'dashboard');
+    const dash=panel.contentDocument;
+    check(dash.querySelector('#scope').textContent.includes('48'),'dashboard-scope');
+    dash.querySelector('#group').value='outside';dash.querySelector('#group').dispatchEvent(new w.Event('change'));
+    check(dash.querySelector('#modes').textContent.includes('不可比'),'dashboard-denominator');
+    for(const view of ['multi','profiles','states','dialogues']){
+      dash.querySelector(`[data-view="${view}"]`).click();
+      check(!dash.getElementById(view).hidden&&dash.getElementById(view).querySelector('table'),'view-'+view);
+    }
+    panel.remove();
     check(!$('#save').checked,'default-memory');
     $('#privacy').click();$('#save').click();$('#done').click();
     $('#new').click();w.prompt=()=> 'ordinary-sample';$('#rename').click();
@@ -31,6 +42,15 @@ frame.onload=async()=>{
     const local=localStorage.getItem('CyberRAG.v5.chats');
     check(!local.includes('demo-private')&&!local.includes('异地备份')&&!local.includes('周五')&&JSON.parse(local).length===3,'privacy');
     w.confirm=()=>true;$('#remove').click();check(!$('#sessions').textContent.includes('demo-private'),'delete');
+    const batch=new w.DataTransfer();
+    batch.items.add(new w.File(['异地备份时间为每周五。'],'one-private.md'));
+    batch.items.add(new w.File(['日志归档周期为每月一次。'],'two-private.txt'));
+    $('#file').files=batch.files;$('#file').dispatchEvent(new w.Event('change'));
+    await until(()=>$('#names').textContent.includes('two-private'),'multi-upload');
+    $('textarea').value='异地备份时间和日志归档周期分别是什么？';$('form').requestSubmit();
+    await until(()=>d.querySelectorAll('details').length===2,'multi-answer');
+    check($('.answer').textContent.includes('每周五')&&$('.answer').textContent.includes('每月一次'),'multi-evidence');
+    $('#new').click();check(!localStorage.getItem('CyberRAG.v5.chats').includes('two-private'),'multi-storage');
     $('#privacy').click();$('#wipe').click();check(!localStorage.getItem('CyberRAG.v5.chats'),'wipe');
     await fetch('/_check/pass');
   }catch(error){await fetch('/_check/'+encodeURIComponent(error.message.slice(0,80)))}
