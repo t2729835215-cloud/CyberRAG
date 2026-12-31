@@ -1,14 +1,12 @@
 """Compare the two deployment profiles on identical local, public FAQ evidence. Not a general QA benchmark."""
 import json, time, statistics
 from run import start
+import os
 from indexer import ROOT,read_lines
 from hybrid import evidence_answer
 from dialogue import Assistant
-from app import runtime_info,engine
-
-
 def main():
-    assert isinstance(engine,Assistant)
+    engine=Assistant()  # pinned V5 retriever and original 70 FAQ documents
     test=[q for q in read_lines('test.jsonl') if q['ids'] and q['ids'][0].startswith('K')]
     assert len(test)==16
     report={}
@@ -17,7 +15,7 @@ def main():
         proc=start(large=large)
         try:
             load=time.perf_counter()-since
-            info=runtime_info()
+            info=dict(model=os.environ['CYBERRAG_MODEL'],backend=os.environ['CYBERRAG_BACKEND'],context=int(os.environ['CYBERRAG_CONTEXT']))
             rows=[]
             for case in test:
                 before=time.perf_counter()

@@ -97,9 +97,9 @@ def recognize(lex,turns,guard=True):
 
 
 class Assistant(Hybrid):
-    def __init__(self,guard=True):
+    def __init__(self,guard=True,extra_files=('guide.jsonl',)):
         self.guard=guard
-        super().__init__(extra_files=('guide.jsonl',))
+        super().__init__(extra_files=extra_files)
         self.exact={clean(d['title']).lower():d for d in self.faq}
 
     def policy(self,q):
