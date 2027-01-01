@@ -20,6 +20,8 @@ def score(rows):
 
 def evaluate(name,encoder):
     raw=(ROOT/'tests'/f'{name}.json').read_bytes().replace(b'\r\n',b'\n')
+    if name=='support_v10' and hashlib.sha256(raw).hexdigest()!='f01574d5b2c7249c340466115152a62e2ae19c63d21d1fd638025fec7ab3bfc7':
+        raise ValueError('V10 test data changed')
     data=json.loads(raw)
     rows=[]
     for suite in data:

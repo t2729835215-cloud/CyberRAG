@@ -1,0 +1,116 @@
+[
+  {
+    "files": [
+      {"name":"声学排期.txt","text":"声学实验室的消声室每周三中午十二点开放下周预约。\n预约人须通过听力防护测验。\n每个课题组每周最多占用三个时段。\n排期冲突由实验中心主任协调。"},
+      {"name":"声学入场.txt","text":"消声室钥匙存放在理工楼东厅值班柜。\n领钥匙要出示预约确认码。\n消声室内同时最多容纳四人。\n进入消声室前须换上软底鞋。"},
+      {"name":"声学收尾.txt","text":"测试结束后请将支架移回黄线内。\n消声室使用记录由当次测试负责人签字。\n钥匙须在离场后十五分钟内交还。\n遗留物品暂存于声学教研室。"}
+    ],
+    "cases": [
+      {"question":"想抢下周的消声室，哪天几点开始能约？","files":["声学排期.txt"],"answers":["每周三中午十二点"],"kind":"single"},
+      {"question":"消声室一个时段有多少分钟啊？","files":[],"answers":[],"kind":"absent"},
+      {"question":"从约房间到拿钥匙，先得通过什么测验，到时候又要给人看什么？","files":["声学排期.txt","声学入场.txt"],"answers":["听力防护测验","预约确认码"],"kind":"multi"},
+      {"question":"进消声室该换什么鞋，现场租一双多少钱？","files":[],"answers":[],"kind":"partial"},
+      {"question":"我们打算一起进去测，消声室里最多能同时待几个人？","files":["声学入场.txt"],"answers":["四人"],"kind":"single"},
+      {"question":"临时不测了，最晚得提前多久取消预约？","files":[],"answers":[],"kind":"absent"},
+      {"question":"消声室钥匙去哪儿拿，出来后多长时间内得还？","files":["声学入场.txt","声学收尾.txt"],"answers":["理工楼东厅值班柜","离场后十五分钟内"],"kind":"multi"},
+      {"question":"耳机落在消声室了，东西会放在哪儿，给保管几天？","files":[],"answers":[],"kind":"partial"},
+      {"question":"测完那张消声室使用记录该谁签名？","files":["声学收尾.txt"],"answers":["当次测试负责人"],"kind":"single"},
+      {"question":"消声室钥匙弄丢了找谁补办？","files":[],"answers":[],"kind":"absent"}
+    ]
+  },
+  {
+    "files": [
+      {"name":"环线快报.txt","text":"工作日环校车首班六点四十从松园发车。\n早高峰每八分钟发一班。\n环校车单程票价一元。\n每辆环校车设两个轮椅位。"},
+      {"name":"夜车指南.txt","text":"夜间接驳车在南门内侧蓝色站牌处上客。\n末班车二十三点二十发车。\n乘夜间接驳车须刷本人校园卡。\n夜间接驳车单程票价两元。"},
+      {"name":"行李专线.txt","text":"返乡行李专车在体育馆西广场集合。\n每位乘客最多托运两件行李。\n托运行李由随车员发放编号牌。\n行李专车抵达火车站北广场后统一卸车。"}
+    ],
+    "cases": [
+      {"question":"环校车周日头班几点开？","files":[],"answers":[],"kind":"absent"},
+      {"question":"赶早高峰，环校车隔多久开一趟？","files":["环线快报.txt"],"answers":["每八分钟发一班"],"kind":"single"},
+      {"question":"夜间接驳车最后一趟几点走，终点是哪儿？","files":[],"answers":[],"kind":"partial"},
+      {"question":"环校车跟夜间接驳车，坐一趟各花多少钱？","files":["环线快报.txt","夜车指南.txt"],"answers":["单程票价一元","单程票价两元"],"kind":"multi"},
+      {"question":"返乡专车托运的箱子单件限重多少？","files":[],"answers":[],"kind":"absent"},
+      {"question":"坐夜间接驳车要刷什么卡呀？","files":["夜车指南.txt"],"answers":["本人校园卡"],"kind":"single"},
+      {"question":"返乡专车一个人能托运几件，托运费怎么算？","files":[],"answers":[],"kind":"partial"},
+      {"question":"今晚接同学坐夜车，明天又要送他坐返乡行李专车，两次分别在哪儿候车？","files":["夜车指南.txt","行李专线.txt"],"answers":["南门内侧蓝色站牌处","体育馆西广场"],"kind":"multi"},
+      {"question":"夜间接驳车上捡到钱包该打哪个电话？","files":[],"answers":[],"kind":"absent"},
+      {"question":"坐行李专车到火车站后，去哪个广场等卸行李？","files":["行李专线.txt"],"answers":["火车站北广场"],"kind":"single"}
+    ]
+  },
+  {
+    "files": [
+      {"name":"自助快印.txt","text":"文科楼自助机只接收PDF文件。\n黑白单面打印每页八分钱。\n单次上传不得超过五十兆。\n未付款的任务在两小时后自动清除。"},
+      {"name":"展板出图.txt","text":"设计楼出图室受理展板印制。\n展板文件须转成TIFF格式。\n展板按成品面积每平方米三十五元计费。\n取展板请到设计楼地下连廊窗口。"},
+      {"name":"装订柜台.txt","text":"论文胶装在校印务中心三号柜台办理。\n胶装每本六元。\n单本胶装厚度上限为三厘米。\n封面样张须经作者本人签字确认。"}
+    ],
+    "cases": [
+      {"question":"文科楼那台机器一直没付款的话，任务多久会被清掉？","files":["自助快印.txt"],"answers":["两小时后"],"kind":"single"},
+      {"question":"文科楼自助打印黑白单面一页多少钱，彩色单面呢？","files":[],"answers":[],"kind":"partial"},
+      {"question":"讲义拿去文科楼自助打，展板交给出图室，两份文件分别要存成什么格式？","files":["自助快印.txt","展板出图.txt"],"answers":["PDF","TIFF"],"kind":"multi"},
+      {"question":"展板印好以后能免费存放几天？","files":[],"answers":[],"kind":"absent"},
+      {"question":"出图室印展板按多大面积收多少钱？","files":["展板出图.txt"],"answers":["按成品面积每平方米三十五元计费"],"kind":"single"},
+      {"question":"论文胶装加急的话要等几个小时？","files":[],"answers":[],"kind":"absent"},
+      {"question":"我得先取展板再去办论文胶装，分别跑哪个窗口、哪个柜台？","files":["展板出图.txt","装订柜台.txt"],"answers":["设计楼地下连廊窗口","校印务中心三号柜台"],"kind":"multi"},
+      {"question":"论文胶装一本多少钱，满几本能打折？","files":[],"answers":[],"kind":"partial"},
+      {"question":"论文有点厚，胶装成一本最厚能做到多少？","files":["装订柜台.txt"],"answers":["三厘米"],"kind":"single"},
+      {"question":"自助机卡纸扣了钱，找哪个部门退费？","files":[],"answers":[],"kind":"absent"}
+    ]
+  },
+  {
+    "files": [
+      {"name":"攀岩馆.txt","text":"攀岩馆初次入场须完成落地保护课。\n抱石区每场限十二人。\n攀岩鞋在入口左侧装备台领取。\n攀岩馆每周一闭馆检修。"},
+      {"name":"击剑厅.txt","text":"击剑厅每周四闭厅保养。\n借用面罩须交五十元押金。\n面罩归还时由当班教练验收。\n击剑厅的个人储物柜设在更衣区尽头。"},
+      {"name":"射箭馆.txt","text":"射箭馆新手只可使用十米靶道。\n每条靶道每轮限射六支箭。\n借用护臂须交二十元押金。\n听到两声短哨后方可上前取箭。"}
+    ],
+    "cases": [
+      {"question":"攀岩馆的落地保护课在哪儿报名？","files":[],"answers":[],"kind":"absent"},
+      {"question":"第一次去攀岩馆，得先上完哪门课？","files":["攀岩馆.txt"],"answers":["落地保护课"],"kind":"single"},
+      {"question":"抱石区一场能进几个人，每场能玩多久？","files":[],"answers":[],"kind":"partial"},
+      {"question":"想避开设备维护，攀岩馆和击剑厅各是周几不开放？","files":["攀岩馆.txt","击剑厅.txt"],"answers":["每周一","每周四"],"kind":"multi"},
+      {"question":"击剑厅的储物柜密码忘了该找谁重置？","files":[],"answers":[],"kind":"absent"},
+      {"question":"面罩用完了，击剑厅这边谁负责验收呀？","files":["击剑厅.txt"],"answers":["当班教练"],"kind":"single"},
+      {"question":"射箭馆新手能用多远的靶道，陪练一小时怎么收费？","files":[],"answers":[],"kind":"partial"},
+      {"question":"借击剑面罩和射箭护臂，分别得押多少钱？","files":["击剑厅.txt","射箭馆.txt"],"answers":["五十元押金","二十元押金"],"kind":"multi"},
+      {"question":"射箭馆一共有几条十米靶道？","files":[],"answers":[],"kind":"absent"},
+      {"question":"箭射完了，听到什么信号才能过去捡？","files":["射箭馆.txt"],"answers":["两声短哨"],"kind":"single"}
+    ]
+  },
+  {
+    "files": [
+      {"name":"早饭预订.txt","text":"桂园食堂早餐包须在前一晚九点前下单。\n每个账号每天最多订三份早餐包。\n早餐包凭取餐码在桂园东窗领取。\n早餐包每份四元五角。"},
+      {"name":"夜宵供应.txt","text":"竹园食堂夜宵档晚上九点半开档。\n夜宵档的牛肉面每碗九元。\n夜宵外带须自备餐盒。\n夜宵档餐具请送至竹园北侧回收台。"},
+      {"name":"团餐配送.txt","text":"荷园食堂团餐二十份起送。\n团餐订单须提前两个工作日提交。\n团餐由订餐单位联络员当面签收。\n保温箱次日上午由配送员取回。"}
+    ],
+    "cases": [
+      {"question":"明早想吃桂园的早餐包，今晚得赶在几点前订好？","files":["早饭预订.txt"],"answers":["前一晚九点前"],"kind":"single"},
+      {"question":"桂园的早餐包里配的是什么饮料？","files":[],"answers":[],"kind":"absent"},
+      {"question":"桂园一份早餐包和竹园夜宵一碗牛肉面各卖多少？","files":["早饭预订.txt","夜宵供应.txt"],"answers":["每份四元五角","每碗九元"],"kind":"multi"},
+      {"question":"竹园夜宵几点开卖，几点收摊？","files":[],"answers":[],"kind":"partial"},
+      {"question":"想把竹园的夜宵打包带回寝室，自己要带啥？","files":["夜宵供应.txt"],"answers":["自备餐盒"],"kind":"single"},
+      {"question":"荷园团餐送到校外实习点要加多少配送费？","files":[],"answers":[],"kind":"absent"},
+      {"question":"帮班里张罗吃的，桂园早餐包一个号一天最多订几份，荷园团餐至少几份才送？","files":["早饭预订.txt","团餐配送.txt"],"answers":["最多订三份","二十份起送"],"kind":"multi"},
+      {"question":"荷园的团餐谁来签收，签收时得出示什么证件？","files":[],"answers":[],"kind":"partial"},
+      {"question":"团餐吃完剩下的保温箱，什么时候有人来拿？","files":["团餐配送.txt"],"answers":["次日上午"],"kind":"single"},
+      {"question":"桂园早餐包错过领取时间还能退多少钱？","files":[],"answers":[],"kind":"absent"}
+    ]
+  },
+  {
+    "files": [
+      {"name":"观星社.txt","text":"观星社每月第二个周六组织屋顶观测。\n屋顶观测在钟楼南门集合。\n观测名单由观星社安全员核定。\n遇大雾时活动改为室内星图辨认。"},
+      {"name":"陶艺社.txt","text":"陶艺社新成员须参加一次拉坯示范课。\n陶艺社每学期收材料费四十元。\n每位社员每月可送烧两件作品。\n出窑作品在美育楼一层展架领取。"},
+      {"name":"木偶社.txt","text":"木偶社每学期收材料费二十五元。\n巡演队在老礼堂后台集合。\n巡演报名表交给木偶社舞台监督。\n每次巡演招募三名操偶员。"}
+    ],
+    "cases": [
+      {"question":"观星社屋顶观测最晚几点结束？","files":[],"answers":[],"kind":"absent"},
+      {"question":"要是起大雾，观星社原定的屋顶活动会换成啥？","files":["观星社.txt"],"answers":["室内星图辨认"],"kind":"single"},
+      {"question":"屋顶观测的名单谁来定，最多能上去多少人？","files":[],"answers":[],"kind":"partial"},
+      {"question":"周末跟观星社上屋顶，下周又跟木偶社巡演，这两拨人分别在哪儿集合？","files":["观星社.txt","木偶社.txt"],"answers":["钟楼南门","老礼堂后台"],"kind":"multi"},
+      {"question":"陶艺社送烧的作品高度不能超过多少？","files":[],"answers":[],"kind":"absent"},
+      {"question":"我刚进陶艺社，规定要参加几次什么课？","files":["陶艺社.txt"],"answers":["一次拉坯示范课"],"kind":"single"},
+      {"question":"陶艺作品烧好了上哪儿领，能让室友代拿吗？","files":[],"answers":[],"kind":"partial"},
+      {"question":"陶艺社和木偶社一个学期的材料费分别是多少呀？","files":["陶艺社.txt","木偶社.txt"],"answers":["四十元","二十五元"],"kind":"multi"},
+      {"question":"木偶社巡演给操偶员的每场补贴有多少？","files":[],"answers":[],"kind":"absent"},
+      {"question":"想跟木偶社出去演，填好的巡演报名表递给谁？","files":["木偶社.txt"],"answers":["木偶社舞台监督"],"kind":"single"}
+    ]
+  }
+]
