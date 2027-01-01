@@ -4,6 +4,7 @@ import re
 import unicodedata
 from collections import Counter
 import numpy as np
+from support_gate import missing_support
 from personal import MAX_BYTES, parse_document, rank_document, _terms
 
 MAX_TOTAL=6*1024*1024
@@ -122,8 +123,13 @@ def adaptive(question,docs):
 
 def file_answer(question,files,encoder,strategy='v7'):
     docs=choose_chunks(question,parse_batch(files),encoder)
-    if strategy=='adaptive' and len(files)>1:
+    if strategy in ('adaptive','strict') and len(files)>1:
         docs=adaptive(question,docs)
+    if strategy=='strict' and docs:
+        missing=missing_support(question,docs)
+        if missing:
+            return dict(answer='找到了相关段落，但没有核实以下信息：'+'、'.join(missing)+'。请补充对应资料，或拆开问题逐项询问。',
+                        mode='证据不足 · 暂不作答',sources=[],missing_attributes=missing)
     if not docs:
         return dict(answer='当前文档中没有找到足够相关的内容，请换用原文中的关键词。',sources=[],mode='文档 · 证据不足')
     def quote(s):
