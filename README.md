@@ -2,6 +2,13 @@
 
 课程方向 01 NLP。围绕备份恢复、数据分级流转、日志留存、权限复核、终端更新，把**教学模拟制度**与**通用防御科普**分开检索。数据和推理都留在本机，不需要云端 API Key。模拟制度中的数字不能作为合规依据。
 
+## V12：答辩排练与演示预检
+
+- [可编辑 PPT（含逐页备注）](defense/CyberRAG-V12.pptx) · [PDF 备用版](defense/CyberRAG-V12.pdf) · [约 6 分 25 秒讲稿](defense/speech.md) · [30 问与 3 项练习](defense/questions.md)。本版只增加演示和学习材料，不改变 V11 算法或成绩。请向老师确认 AI 辅助范围，按真实贡献说明并亲自核验结果。
+- **从已装好资源的项目目录启动**：先关闭旧服务，双击 `demo_check.bat`，必要项通过后按 Y 启动或 N 退出。若看到可选项异常，先检查是否影响所选演示。预检本身不下载、不打开服务；进入 `start.bat` 后若资源被移走，原启动器可能尝试下载。ZIP 不含模型，不能直接替代已配好的项目目录。
+- `python -B preflight.py` 只检查版本、资源文件、看板 JSON 和端口可用性，不验证权重内容、显存、驱动或浏览器；`python -B -m unittest test_preflight` 测试预检逻辑。启动后先按下文 V10 两问演练，再切换到[数值归属看板](http://127.0.0.1:8765/dashboard#attribution)。演示失败时使用 PDF 和报告中的已有结果并说明非实时演示。
+- 重新生成幻灯片和讲稿：`python defense/build_slides.py`（额外依赖 `python-pptx==1.0.2`）；导出 PDF：`python defense/export_pdf.py`（Windows PowerPoint、pywin32）。生成脚本会覆盖同名文件，手改前请另存。这些工具不属于运行问答服务的依赖。
+
 ![本地首页](demo-v11.png)
 
 ## V11：数值归属、资料出处与复现
