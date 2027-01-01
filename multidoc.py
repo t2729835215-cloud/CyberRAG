@@ -96,8 +96,34 @@ def choose_chunks(question,groups,encoder):
     return selected
 
 
-def file_answer(question,files,encoder):
+def adaptive(question,docs):
+    """Filter a V7 ranking without changing order or introducing new evidence."""
+    if len(docs)<2:
+        return docs
+    parallel=bool(re.search(r'分别|对比|比较|各自|不同|哪些文件|异同|每份|汇总|各要|各是|各需|各有|和|与|以及|还有|另外|、|[？?].+',question))
+    terms,_=_terms(re.sub('需要|多少|什么|如何|怎么|是否|可以|哪些|请问|分别',' ',question))
+    seen=set()
+    kept=[]
+    for d in docs:
+        hits=terms & _terms(d['text'])[0]
+        novel=len(hits-seen)
+        if kept and d['filename'] not in {r['filename'] for r in kept}:
+            ratio=d['score']/docs[0]['score']
+            # A second source should add evidence, or match a comparison strongly.
+            if parallel:
+                if not novel and ratio<.83:
+                    continue
+            elif ratio<.75 or (novel<2 and ratio<.90):
+                continue
+        seen.update(hits)
+        kept.append(d)
+    return kept
+
+
+def file_answer(question,files,encoder,strategy='v7'):
     docs=choose_chunks(question,parse_batch(files),encoder)
+    if strategy=='adaptive' and len(files)>1:
+        docs=adaptive(question,docs)
     if not docs:
         return dict(answer='当前文档中没有找到足够相关的内容，请换用原文中的关键词。',sources=[],mode='文档 · 证据不足')
     def quote(s):
