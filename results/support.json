@@ -1,0 +1,290 @@
+{
+  "dev": {
+    "sha256": "634888141257c0c4c1edb228e0411494affe5f6826e6d9e605610283abda8328",
+    "adaptive": {
+      "all": {
+        "n": 48,
+        "correct": 40,
+        "positive": 42,
+        "negative": 6,
+        "rejected": 0,
+        "false_reject": 1,
+        "answered_correct": 40,
+        "unsupported": 6
+      },
+      "absent": {
+        "n": 6,
+        "correct": 0,
+        "positive": 0,
+        "negative": 6,
+        "rejected": 0,
+        "false_reject": 0,
+        "answered_correct": 0,
+        "unsupported": 6
+      },
+      "multi": {
+        "n": 24,
+        "correct": 23,
+        "positive": 24,
+        "negative": 0,
+        "rejected": 0,
+        "false_reject": 0,
+        "answered_correct": 23,
+        "unsupported": 0
+      },
+      "single": {
+        "n": 18,
+        "correct": 17,
+        "positive": 18,
+        "negative": 0,
+        "rejected": 0,
+        "false_reject": 1,
+        "answered_correct": 17,
+        "unsupported": 0
+      }
+    },
+    "attributes": {
+      "all": {
+        "n": 48,
+        "correct": 45,
+        "positive": 42,
+        "negative": 6,
+        "rejected": 6,
+        "false_reject": 2,
+        "answered_correct": 39,
+        "unsupported": 0
+      },
+      "absent": {
+        "n": 6,
+        "correct": 6,
+        "positive": 0,
+        "negative": 6,
+        "rejected": 6,
+        "false_reject": 0,
+        "answered_correct": 0,
+        "unsupported": 0
+      },
+      "multi": {
+        "n": 24,
+        "correct": 22,
+        "positive": 24,
+        "negative": 0,
+        "rejected": 0,
+        "false_reject": 1,
+        "answered_correct": 22,
+        "unsupported": 0
+      },
+      "single": {
+        "n": 18,
+        "correct": 17,
+        "positive": 18,
+        "negative": 0,
+        "rejected": 0,
+        "false_reject": 1,
+        "answered_correct": 17,
+        "unsupported": 0
+      }
+    },
+    "strict": {
+      "all": {
+        "n": 48,
+        "correct": 42,
+        "positive": 42,
+        "negative": 6,
+        "rejected": 6,
+        "false_reject": 5,
+        "answered_correct": 36,
+        "unsupported": 0
+      },
+      "absent": {
+        "n": 6,
+        "correct": 6,
+        "positive": 0,
+        "negative": 6,
+        "rejected": 6,
+        "false_reject": 0,
+        "answered_correct": 0,
+        "unsupported": 0
+      },
+      "multi": {
+        "n": 24,
+        "correct": 22,
+        "positive": 24,
+        "negative": 0,
+        "rejected": 0,
+        "false_reject": 1,
+        "answered_correct": 22,
+        "unsupported": 0
+      },
+      "single": {
+        "n": 18,
+        "correct": 14,
+        "positive": 18,
+        "negative": 0,
+        "rejected": 0,
+        "false_reject": 4,
+        "answered_correct": 14,
+        "unsupported": 0
+      }
+    }
+  },
+  "holdout": {
+    "sha256": "f01574d5b2c7249c340466115152a62e2ae19c63d21d1fd638025fec7ab3bfc7",
+    "adaptive": {
+      "all": {
+        "n": 60,
+        "correct": 26,
+        "positive": 30,
+        "negative": 30,
+        "rejected": 1,
+        "false_reject": 2,
+        "answered_correct": 25,
+        "unsupported": 29
+      },
+      "absent": {
+        "n": 18,
+        "correct": 1,
+        "positive": 0,
+        "negative": 18,
+        "rejected": 1,
+        "false_reject": 0,
+        "answered_correct": 0,
+        "unsupported": 17
+      },
+      "multi": {
+        "n": 12,
+        "correct": 9,
+        "positive": 12,
+        "negative": 0,
+        "rejected": 0,
+        "false_reject": 1,
+        "answered_correct": 9,
+        "unsupported": 0
+      },
+      "partial": {
+        "n": 12,
+        "correct": 0,
+        "positive": 0,
+        "negative": 12,
+        "rejected": 0,
+        "false_reject": 0,
+        "answered_correct": 0,
+        "unsupported": 12
+      },
+      "single": {
+        "n": 18,
+        "correct": 16,
+        "positive": 18,
+        "negative": 0,
+        "rejected": 0,
+        "false_reject": 1,
+        "answered_correct": 16,
+        "unsupported": 0
+      }
+    },
+    "attributes": {
+      "all": {
+        "n": 60,
+        "correct": 38,
+        "positive": 30,
+        "negative": 30,
+        "rejected": 13,
+        "false_reject": 3,
+        "answered_correct": 25,
+        "unsupported": 17
+      },
+      "absent": {
+        "n": 18,
+        "correct": 7,
+        "positive": 0,
+        "negative": 18,
+        "rejected": 7,
+        "false_reject": 0,
+        "answered_correct": 0,
+        "unsupported": 11
+      },
+      "multi": {
+        "n": 12,
+        "correct": 9,
+        "positive": 12,
+        "negative": 0,
+        "rejected": 0,
+        "false_reject": 2,
+        "answered_correct": 9,
+        "unsupported": 0
+      },
+      "partial": {
+        "n": 12,
+        "correct": 6,
+        "positive": 0,
+        "negative": 12,
+        "rejected": 6,
+        "false_reject": 0,
+        "answered_correct": 0,
+        "unsupported": 6
+      },
+      "single": {
+        "n": 18,
+        "correct": 16,
+        "positive": 18,
+        "negative": 0,
+        "rejected": 0,
+        "false_reject": 1,
+        "answered_correct": 16,
+        "unsupported": 0
+      }
+    },
+    "strict": {
+      "all": {
+        "n": 60,
+        "correct": 39,
+        "positive": 30,
+        "negative": 30,
+        "rejected": 16,
+        "false_reject": 6,
+        "answered_correct": 23,
+        "unsupported": 14
+      },
+      "absent": {
+        "n": 18,
+        "correct": 9,
+        "positive": 0,
+        "negative": 18,
+        "rejected": 9,
+        "false_reject": 0,
+        "answered_correct": 0,
+        "unsupported": 9
+      },
+      "multi": {
+        "n": 12,
+        "correct": 9,
+        "positive": 12,
+        "negative": 0,
+        "rejected": 0,
+        "false_reject": 2,
+        "answered_correct": 9,
+        "unsupported": 0
+      },
+      "partial": {
+        "n": 12,
+        "correct": 7,
+        "positive": 0,
+        "negative": 12,
+        "rejected": 7,
+        "false_reject": 0,
+        "answered_correct": 0,
+        "unsupported": 5
+      },
+      "single": {
+        "n": 18,
+        "correct": 14,
+        "positive": 18,
+        "negative": 0,
+        "rejected": 0,
+        "false_reject": 4,
+        "answered_correct": 14,
+        "unsupported": 0
+      }
+    }
+  }
+}

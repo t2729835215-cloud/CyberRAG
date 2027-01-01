@@ -69,8 +69,8 @@ def main():
                 finally:
                     proc.terminate()
                     proc.wait(timeout=8)
-            pages=[('1400,950','demo-v9.png','/'),('390,844','demo-v9-narrow.png','/_narrow_preview'),
-                   ('1440,1080','dashboard-v9.png','/dashboard#adaptive')]
+            pages=[('1400,950','demo-v10.png','/'),('390,844','demo-v10-narrow.png','/_narrow_preview'),
+                   ('1440,1080','dashboard-v10.png','/dashboard#support')]
             for size,output,route in pages:
                 with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
                     subprocess.run([str(chrome),'--headless','--disable-gpu','--disable-extensions','--no-first-run','--user-data-dir='+folder,'--window-size='+size,'--virtual-time-budget=3000','--screenshot='+str(ROOT/output),url+route],check=True,timeout=25)

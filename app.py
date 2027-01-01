@@ -78,7 +78,7 @@ class Document(BaseModel):
 
 
 class Question(BaseModel):
-    strategy: Literal['v7','adaptive']='v7'
+    strategy: Literal['v7','adaptive','strict']='v7'
     profile: Profile='standard'
     document: Document | None = None
     documents: list[Document] | None = Field(default=None,min_length=1,max_length=MAX_FILES)
@@ -107,7 +107,8 @@ def experiments():
             long_data['rows']=[{k:r[k] for k in ('position','kind','evaluated','generated','exact','seconds','offset')} for r in long_data['rows']]
         ablation=load('ablation.json') if (ROOT/'results/ablation.json').is_file() else None
         adaptive=load('adaptive.json') if (ROOT/'results/adaptive.json').is_file() else None
-        return dict(adaptive=adaptive,long_context=long_data,ablation=ablation,faq=load('faq-comparison.json'),dialogues=load('dialogues.json'),multidoc=load('multidoc.json'),
+        support=load('support.json') if (ROOT/'results/support.json').is_file() else None
+        return dict(support=support,adaptive=adaptive,long_context=long_data,ablation=ablation,faq=load('faq-comparison.json'),dialogues=load('dialogues.json'),multidoc=load('multidoc.json'),
                     profiles=[record['summary'] for record in load('profiles.json').values()],
                     states=load('states.json'))
     except (OSError,ValueError,KeyError,TypeError,AttributeError):
@@ -129,7 +130,9 @@ def ask(item: Question):
         query=query_for(item.question.strip(),[m.model_dump() for m in item.history])
         try:
             result=file_answer(query,files,engine.encoder,item.strategy)
-            if len(files)>1:
+            if item.strategy=='strict':
+                result['mode']='严格核验 · '+result['mode']
+            elif len(files)>1:
                 result['mode']=('精简 · ' if item.strategy=='adaptive' else '完整 · ')+result['mode']
             return validate(result,files=len(files))
         except ValueError as error:

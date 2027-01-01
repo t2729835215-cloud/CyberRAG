@@ -26,7 +26,7 @@ frame.onload=async()=>{
     check(dash.querySelector('#scope').textContent.includes('48'),'dashboard-scope');
     dash.querySelector('#group').value='outside';dash.querySelector('#group').dispatchEvent(new w.Event('change'));
     check(dash.querySelector('#modes').textContent.includes('不可比'),'dashboard-denominator');
-    for(const view of ['adaptive','long','ablation','multi','profiles','states','dialogues']){
+    for(const view of ['support','adaptive','long','ablation','multi','profiles','states','dialogues']){
       dash.querySelector(`[data-view="${view}"]`).click();
       check(!dash.getElementById(view).hidden&&dash.getElementById(view).querySelector('table'),'view-'+view);
     }
@@ -57,6 +57,11 @@ frame.onload=async()=>{
     await until(()=>d.querySelectorAll('details').length===2,'multi-answer');
     check($('.answer').textContent.includes('每周五')&&$('.answer').textContent.includes('每月一次'),'multi-evidence');
     check($('.meta').textContent.includes('原文匹配') && $('.meta').textContent.includes('精简'),'quote-match');
+    $('#strategy').value='strict';$('#strategy').dispatchEvent(new w.Event('change'));
+    $('textarea').value='异地备份时间是何时，异地备份费用是多少钱？';$('form').requestSubmit();
+    await until(()=>d.querySelectorAll('.answer').length===2,'strict-reply');
+    const last=d.querySelectorAll('.reply')[1];
+    check(last.textContent.includes('严格核验')&&last.textContent.includes('费用')&&!last.querySelector('details'),'strict-refusal');
     $('#new').click();check(!localStorage.getItem('CyberRAG.v5.chats').includes('two-private'),'multi-storage');
     $('#privacy').click();$('#wipe').click();check(!localStorage.getItem('CyberRAG.v5.chats'),'wipe');
     await fetch('/_check/pass');

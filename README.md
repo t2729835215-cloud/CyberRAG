@@ -2,7 +2,16 @@
 
 课程方向 01 NLP。围绕备份恢复、数据分级流转、日志留存、权限复核、终端更新，把**教学模拟制度**与**通用防御科普**分开检索。数据和推理都留在本机，不需要云端 API Key。模拟制度中的数字不能作为合规依据。
 
-![本地首页](demo-v9.png)
+![本地首页](demo-v10.png)
+
+## V10：文档问答的证据核验
+
+1. 双击 `start.bat`，在[问答页](http://127.0.0.1:8765)点击“文档问答”，同时选取 `examples/备份计划.txt`、`examples/日志规范.md`，在输入框下方切换到 **严格核验**。先问“异地备份时间和日志归档周期分别是什么？”，再问“异地备份时间是何时，异地备份费用是多少钱？”。第二问缺费用，严格模式会提示补充资料或拆分问题，不附上部分证据。
+2. `POST /ask` 在个人文档请求中传 `strategy=strict`。单文件沿用原文排序，多文件先精简，再按规则检查时间、费用等属性。发现缺项时返回空 `sources` 及 `missing_attributes`；未召回时直接提示证据不足。文档不交给聊天模型。未识别的属性可能漏判，已有原文也可能被误拒，默认仍为完整检索。
+3. [证据核验看板](http://127.0.0.1:8765/dashboard#support) 分开显示新题与既有开发题。60 道新题上，精简基线到严格核验：严格正确 26 → 39，缺依据正确拒答 1/30 → 16/30，有依据误拒 2/30 → 6/30。全文属性检查仅为实验对照。详见报告第 13 节。
+4. 安装下文依赖与 BGE 资源并构建本地索引，运行 `python evaluate_support.py`。首测保存在 `results/support.json` 和 `results/support.jsonl`，重跑写入 `results/reproduced/`。`python -m unittest -v test_support test_provenance test_ablation test_multi test_documents test_personal test_v3` 运行 30 项检查，`python check_web.py` 检查接口和 Chrome。
+
+![证据核验对照](dashboard-v10.png)
 
 ## V9：精简引用与原文匹配
 
