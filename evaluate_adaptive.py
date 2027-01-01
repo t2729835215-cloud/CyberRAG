@@ -45,6 +45,8 @@ if __name__=='__main__':
     records=[]
     for label,name,n in [('dev','multi_cases',24),('holdout','multi_v9',48)]:
         result,rows=evaluate(ROOT/'tests'/(name+'.json'),encoder)
+        if label=='holdout' and result['sha256']!='634888141257c0c4c1edb228e0411494affe5f6826e6d9e605610283abda8328':
+            raise ValueError('Changed holdout; restore tests/multi_v9.json from fbddd81')
         assert len(rows)==2*n
         print(label,result,flush=True)
         summary[label]=result

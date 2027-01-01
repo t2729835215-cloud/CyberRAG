@@ -2,11 +2,21 @@
 
 课程方向 01 NLP。围绕备份恢复、数据分级流转、日志留存、权限复核、终端更新，把**教学模拟制度**与**通用防御科普**分开检索。数据和推理都留在本机，不需要云端 API Key。模拟制度中的数字不能作为合规依据。
 
-![本地首页](demo-v8.png)
+![本地首页](demo-v9.png)
+
+## V9：精简引用与原文匹配
+
+- 上传 2–5 份资料后，在输入框下面选择“完整检索”（默认）或“精简引用”。`POST /ask` 的 `strategy` 分别是 `v7`、`adaptive`。后者过滤部分较弱的新增来源，不改变第一条，也不负责判断问题能否回答。单文件策略不变。
+- “原文匹配”只表示摘录、位置标签和引用编号符合本地返回的证据，不证明切题或事实正确。公共科普允许按顺序摘取整句；个人文档逐段核对；核对失败时不展示该答复。缺少语义模型时 Web 端仅摘录首条检索结果。
+- [精简引用看板](http://127.0.0.1:8765/dashboard#adaptive) 展示新题和开发题两组数据。新题严格正确 39/48 → 40/48，但两种配置的缺依据正确拒答均为 0/6。请点开引用，确认问题所需内容确实存在。
+- 校园模式现为 132 篇科普（112 篇带官方链接），另有 5,400 条模拟制度。新增 12 条见 `resources/campus_plus.jsonl`。下文 V8 篇数对应历史版本。
+- `python evaluate_adaptive.py` 重跑时写入 `results/reproduced/`，不覆盖首测。`python -m unittest -v test_provenance test_ablation test_multi test_documents test_personal test_v3` 运行 25 项测试。安装完整模型环境后运行 `python check_web.py` 检查 Chrome 和接口。
+
+![精简引用对照](dashboard-v9.png)
 
 ## V8：校园安全、长输入与消融
 
-- 下方检索模式选 **校园 · 120 篇**，首页选择“校园安全”分类。该模式在扩展库上增加 25 条来自 12 个官方页面的校园问答。`profile=campus` 可浏览 100 条附具体官方链接的推荐题。原 20 篇通用科普和 5,400 条模拟制度仍在，总计 5,520 条。历史检索配置不变；新增条目未纳入 V6 盲测。
+- V8 当时提供 **校园 · 120 篇**，首页选择“校园安全”分类。该模式在扩展库上增加 25 条来自 12 个官方页面的校园问答。`profile=campus` 可浏览 100 条附具体官方链接的推荐题。原 20 篇通用科普和 5,400 条模拟制度仍在，总计 5,520 条。历史检索配置不变；新增条目未纳入 V6 盲测。
 - [消融视图](http://127.0.0.1:8765/dashboard#ablation) 对比 3 种检索策略与 1、3、5 段返回上限。运行 `python evaluate_ablation.py`，已有结果时新文件写入 `results/reproduced/`。216 行是同一批 24 题的组合计分，不是 216 道新题。`python -m unittest test_ablation` 检查计分和策略实现。
 - [长上下文视图](http://127.0.0.1:8765/dashboard#long) 展示模型对合成长记录的直接定位测试。安装 `setup_model.py` 和 `setup_v5.py` 中的资源，关闭 Demo 后执行 `python evaluate_long.py`。`python evaluate_long.py --cpu` 可使用小模型 CPU 配置替代。脚本会重写 `results/long-context.json`，先备份要保留的结果。它不读取个人文件或实际会话。
 - 看板展示首轮：长输入 6/6、短输入 1/6。`python evaluate_long.py --verify` 用新种子先长后短复核（长 2/3、短 1/3），另测无目标对照：长输入给出无依据编号，短输入多输出句号。见 `results/long-verify.json` 和报告第 11.2 节，不宜只引用首轮成绩。

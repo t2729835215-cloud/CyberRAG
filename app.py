@@ -4,6 +4,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from personal import MAX_BYTES
+from provenance import validate
 from multidoc import MAX_FILES, file_answer
 from rag import query_for
 from fastapi.responses import FileResponse
@@ -11,7 +12,7 @@ from pydantic import BaseModel, Field
 from indexer import ROOT
 from dialogue import Assistant, category
 from rerank import RankedAssistant, DIR
-from hybrid import Hybrid, evidence_answer
+from hybrid import Hybrid
 from rag import Search, respond
 
 app = FastAPI(title='CyberRAG')
@@ -77,6 +78,7 @@ class Document(BaseModel):
 
 
 class Question(BaseModel):
+    strategy: Literal['v7','adaptive']='v7'
     profile: Profile='standard'
     document: Document | None = None
     documents: list[Document] | None = Field(default=None,min_length=1,max_length=MAX_FILES)
@@ -104,7 +106,8 @@ def experiments():
         if long_data:
             long_data['rows']=[{k:r[k] for k in ('position','kind','evaluated','generated','exact','seconds','offset')} for r in long_data['rows']]
         ablation=load('ablation.json') if (ROOT/'results/ablation.json').is_file() else None
-        return dict(long_context=long_data,ablation=ablation,faq=load('faq-comparison.json'),dialogues=load('dialogues.json'),multidoc=load('multidoc.json'),
+        adaptive=load('adaptive.json') if (ROOT/'results/adaptive.json').is_file() else None
+        return dict(adaptive=adaptive,long_context=long_data,ablation=ablation,faq=load('faq-comparison.json'),dialogues=load('dialogues.json'),multidoc=load('multidoc.json'),
                     profiles=[record['summary'] for record in load('profiles.json').values()],
                     states=load('states.json'))
     except (OSError,ValueError,KeyError,TypeError,AttributeError):
@@ -125,7 +128,10 @@ def ask(item: Question):
             raise HTTPException(422,'文档编码无效，请重新选择文件。') from None
         query=query_for(item.question.strip(),[m.model_dump() for m in item.history])
         try:
-            return file_answer(query,files,engine.encoder)
+            result=file_answer(query,files,engine.encoder,item.strategy)
+            if len(files)>1:
+                result['mode']=('精简 · ' if item.strategy=='adaptive' else '完整 · ')+result['mode']
+            return validate(result,files=len(files))
         except ValueError as error:
             raise HTTPException(422,str(error)) from None
     if isinstance(engine,Assistant):
@@ -134,6 +140,8 @@ def ask(item: Question):
         if result['sources'] and not result['sources'][0]['id'].startswith('P'):
             label='快速' if not isinstance(selected,RankedAssistant) else {'expanded':'扩展库','campus':'校园库'}.get(item.profile,'标准')
             result['mode']=label+' · '+result['mode']
-        return result
-    handler = evidence_answer if isinstance(engine,Hybrid) else respond
-    return handler(engine,item.question.strip(),[m.model_dump() for m in item.history])
+        return validate(result)
+    # Without the semantic model, use the top excerpt, not unchecked free generation.
+    result=respond(engine,item.question.strip(),[m.model_dump() for m in item.history],llm=False)
+    result['sources']=result['sources'][:1]
+    return validate(result)

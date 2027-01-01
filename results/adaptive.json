@@ -1,0 +1,196 @@
+{
+  "dev": {
+    "sha256": "ce0dd5baaa4a5bfa7975c99be54b52320ce6f308223d69de4377d263c58fa76b",
+    "v7": {
+      "all": {
+        "n": 24,
+        "avg_chunks": 1.9583333333333333,
+        "strict": 18,
+        "exact_files": 18,
+        "citation_f1": 0.9230769230769231,
+        "extra_files": 6,
+        "missing_files": 0,
+        "extra_cases": 6,
+        "missing_cases": 0
+      },
+      "single": {
+        "n": 8,
+        "avg_chunks": 1.375,
+        "strict": 5,
+        "exact_files": 5,
+        "citation_f1": 0.8421052631578947,
+        "extra_files": 3,
+        "missing_files": 0,
+        "extra_cases": 3,
+        "missing_cases": 0
+      },
+      "multi": {
+        "n": 12,
+        "avg_chunks": 3.0,
+        "strict": 9,
+        "exact_files": 9,
+        "citation_f1": 0.9491525423728814,
+        "extra_files": 3,
+        "missing_files": 0,
+        "extra_cases": 3,
+        "missing_cases": 0
+      },
+      "outside": {
+        "n": 4,
+        "avg_chunks": 0.0,
+        "strict": 4,
+        "exact_files": 4,
+        "citation_f1": null,
+        "extra_files": 0,
+        "missing_files": 0,
+        "extra_cases": 0,
+        "missing_cases": 0
+      }
+    },
+    "adaptive": {
+      "all": {
+        "n": 24,
+        "avg_chunks": 1.7916666666666667,
+        "strict": 20,
+        "exact_files": 20,
+        "citation_f1": 0.9459459459459459,
+        "extra_files": 3,
+        "missing_files": 1,
+        "extra_cases": 3,
+        "missing_cases": 1
+      },
+      "single": {
+        "n": 8,
+        "avg_chunks": 1.25,
+        "strict": 6,
+        "exact_files": 6,
+        "citation_f1": 0.8888888888888888,
+        "extra_files": 2,
+        "missing_files": 0,
+        "extra_cases": 2,
+        "missing_cases": 0
+      },
+      "multi": {
+        "n": 12,
+        "avg_chunks": 2.75,
+        "strict": 10,
+        "exact_files": 10,
+        "citation_f1": 0.9642857142857143,
+        "extra_files": 1,
+        "missing_files": 1,
+        "extra_cases": 1,
+        "missing_cases": 1
+      },
+      "outside": {
+        "n": 4,
+        "avg_chunks": 0.0,
+        "strict": 4,
+        "exact_files": 4,
+        "citation_f1": null,
+        "extra_files": 0,
+        "missing_files": 0,
+        "extra_cases": 0,
+        "missing_cases": 0
+      }
+    },
+    "gained": 3,
+    "lost": 1
+  },
+  "holdout": {
+    "sha256": "634888141257c0c4c1edb228e0411494affe5f6826e6d9e605610283abda8328",
+    "v7": {
+      "all": {
+        "n": 48,
+        "avg_chunks": 1.6041666666666667,
+        "strict": 39,
+        "exact_files": 39,
+        "citation_f1": 0.9395973154362416,
+        "extra_files": 7,
+        "missing_files": 2,
+        "extra_cases": 7,
+        "missing_cases": 2
+      },
+      "single": {
+        "n": 18,
+        "avg_chunks": 1.0,
+        "strict": 16,
+        "exact_files": 16,
+        "citation_f1": 0.9444444444444444,
+        "extra_files": 1,
+        "missing_files": 1,
+        "extra_cases": 1,
+        "missing_cases": 1
+      },
+      "multi": {
+        "n": 24,
+        "avg_chunks": 2.2083333333333335,
+        "strict": 23,
+        "exact_files": 23,
+        "citation_f1": 0.9906542056074766,
+        "extra_files": 0,
+        "missing_files": 1,
+        "extra_cases": 0,
+        "missing_cases": 1
+      },
+      "outside": {
+        "n": 6,
+        "avg_chunks": 1.0,
+        "strict": 0,
+        "exact_files": 0,
+        "citation_f1": 0.0,
+        "extra_files": 6,
+        "missing_files": 0,
+        "extra_cases": 6,
+        "missing_cases": 0
+      }
+    },
+    "adaptive": {
+      "all": {
+        "n": 48,
+        "avg_chunks": 1.5833333333333333,
+        "strict": 40,
+        "exact_files": 40,
+        "citation_f1": 0.9459459459459459,
+        "extra_files": 6,
+        "missing_files": 2,
+        "extra_cases": 6,
+        "missing_cases": 2
+      },
+      "single": {
+        "n": 18,
+        "avg_chunks": 0.9444444444444444,
+        "strict": 17,
+        "exact_files": 17,
+        "citation_f1": 0.9714285714285714,
+        "extra_files": 0,
+        "missing_files": 1,
+        "extra_cases": 0,
+        "missing_cases": 1
+      },
+      "multi": {
+        "n": 24,
+        "avg_chunks": 2.2083333333333335,
+        "strict": 23,
+        "exact_files": 23,
+        "citation_f1": 0.9906542056074766,
+        "extra_files": 0,
+        "missing_files": 1,
+        "extra_cases": 0,
+        "missing_cases": 1
+      },
+      "outside": {
+        "n": 6,
+        "avg_chunks": 1.0,
+        "strict": 0,
+        "exact_files": 0,
+        "citation_f1": 0.0,
+        "extra_files": 6,
+        "missing_files": 0,
+        "extra_cases": 6,
+        "missing_cases": 0
+      }
+    },
+    "gained": 1,
+    "lost": 0
+  }
+}
