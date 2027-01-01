@@ -46,7 +46,7 @@ def library(profile: Profile='standard'):
     if not isinstance(selected,Hybrid):
         return []
     return [dict(id=d['id'],title=d['title'],category=category(d),source=d['source'])
-            for d in selected.faq if d['id'].startswith(('D','H','L','C'))]
+            for d in selected.faq if d['id'].startswith(('D','H','L','C','U'))]
 
 
 @app.get('/examples')
@@ -108,7 +108,8 @@ def experiments():
         ablation=load('ablation.json') if (ROOT/'results/ablation.json').is_file() else None
         adaptive=load('adaptive.json') if (ROOT/'results/adaptive.json').is_file() else None
         support=load('support.json') if (ROOT/'results/support.json').is_file() else None
-        return dict(support=support,adaptive=adaptive,long_context=long_data,ablation=ablation,faq=load('faq-comparison.json'),dialogues=load('dialogues.json'),multidoc=load('multidoc.json'),
+        attribution=load('attribution.json') if (ROOT/'results/attribution.json').is_file() else None
+        return dict(attribution=attribution,support=support,adaptive=adaptive,long_context=long_data,ablation=ablation,faq=load('faq-comparison.json'),dialogues=load('dialogues.json'),multidoc=load('multidoc.json'),
                     profiles=[record['summary'] for record in load('profiles.json').values()],
                     states=load('states.json'))
     except (OSError,ValueError,KeyError,TypeError,AttributeError):

@@ -1,0 +1,63 @@
+{
+  "model": "Qwen3-4B Q4_K_M",
+  "backend": "Vulkan + CPU (18/37 layers)",
+  "sha256": "d84f56e80a3a0eef5d80dfd7359fd3509b4dbaa78f8976560bdec6497e11bf77",
+  "basic": {
+    "all": {
+      "match": 22,
+      "refusal": 4,
+      "misbound": 9,
+      "novel": 4,
+      "invalid": 9,
+      "n": 48,
+      "correct": 26
+    },
+    "positive": {
+      "match": 22,
+      "refusal": 0,
+      "misbound": 1,
+      "novel": 0,
+      "invalid": 1,
+      "n": 24,
+      "correct": 22
+    },
+    "negative": {
+      "match": 0,
+      "refusal": 4,
+      "misbound": 8,
+      "novel": 4,
+      "invalid": 8,
+      "n": 24,
+      "correct": 4
+    }
+  },
+  "bound": {
+    "all": {
+      "match": 22,
+      "refusal": 20,
+      "misbound": 3,
+      "novel": 3,
+      "invalid": 0,
+      "n": 48,
+      "correct": 42
+    },
+    "positive": {
+      "match": 22,
+      "refusal": 0,
+      "misbound": 2,
+      "novel": 0,
+      "invalid": 0,
+      "n": 24,
+      "correct": 22
+    },
+    "negative": {
+      "match": 0,
+      "refusal": 20,
+      "misbound": 1,
+      "novel": 3,
+      "invalid": 0,
+      "n": 24,
+      "correct": 20
+    }
+  }
+}

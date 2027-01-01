@@ -2,7 +2,18 @@
 
 课程方向 01 NLP。围绕备份恢复、数据分级流转、日志留存、权限复核、终端更新，把**教学模拟制度**与**通用防御科普**分开检索。数据和推理都留在本机，不需要云端 API Key。模拟制度中的数字不能作为合规依据。
 
-![本地首页](demo-v10.png)
+![本地首页](demo-v11.png)
+
+## V11：数值归属、资料出处与复现
+
+1. 打开[数值归属实验](http://127.0.0.1:8765/dashboard#attribution)。Qwen3-4B 在相同 48 个合成输入上直接生成，基础提示与条件核对提示的严格正确数为 26 和 42。基础提示另有 8 次语义正确但格式不符，详见报告第 14 节。此实验不改变网页选句逻辑。
+2. 在“校园 · 140 篇”中选择“公开资料”，查看新增 8 条 Apple 与 FTC 防护问答。展开证据可查看英文原题名和来源。现共有 5,400 条教学模拟制度、140 篇科普（120 篇附官方来源）。下文篇数为历史版本配置。
+3. 装好 V5 的 4B Vulkan 配置后，先关闭本地 Demo，再运行 `python evaluate_attribution.py`。首测保留在 `results/attribution.json`、`results/attribution.jsonl`，重跑输出到 `results/reproduced/`。运行 `python -m unittest -v test_attribution test_support test_provenance test_ablation test_multi test_documents test_personal test_v3` 检查 32 项测试。
+4. **从 Git 克隆目录**运行 `python check_archive.py`：导出 HEAD 到临时目录，联网安装依赖，执行 `pip check`，重建语料和稀疏索引，测试离线 Web 接口。`--reuse-python` 跳过新环境安装。此检查不下载模型，不验证 GPU 部署；仅解压 ZIP 时没有 Git 历史，请按下文常规安装步骤启动。
+
+![数值归属实验](dashboard-v11.png)
+
+![架构图](results/architecture-v11.svg)
 
 ## V10：文档问答的证据核验
 

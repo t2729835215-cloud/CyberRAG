@@ -13,6 +13,8 @@ frame.onload=async()=>{
       await until(()=>Array.from($('#category').options).some(o=>o.value==='校园安全'),'campus-list');
       $('#category').value='校园安全';$('#category').dispatchEvent(new w.Event('change'));
       check($('.cards button').textContent.includes('校园安全'),'campus-card');
+      $('#category').value='公开资料';$('#category').dispatchEvent(new w.Event('change'));
+      check($('.cards button').textContent.includes('公开资料'),'public-card');
       $('#profile').value='expanded';$('#profile').dispatchEvent(new w.Event('change'));
       await until(()=>$('#category').options.length>1,'expanded-list');
       $('#search').value='安卓平板';$('#search').dispatchEvent(new w.Event('input'));
@@ -26,7 +28,7 @@ frame.onload=async()=>{
     check(dash.querySelector('#scope').textContent.includes('48'),'dashboard-scope');
     dash.querySelector('#group').value='outside';dash.querySelector('#group').dispatchEvent(new w.Event('change'));
     check(dash.querySelector('#modes').textContent.includes('不可比'),'dashboard-denominator');
-    for(const view of ['support','adaptive','long','ablation','multi','profiles','states','dialogues']){
+    for(const view of ['attribution','support','adaptive','long','ablation','multi','profiles','states','dialogues']){
       dash.querySelector(`[data-view="${view}"]`).click();
       check(!dash.getElementById(view).hidden&&dash.getElementById(view).querySelector('table'),'view-'+view);
     }

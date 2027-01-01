@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f9fa">
-<title>CyberRAG V10 · 实验对比</title>
+<title>CyberRAG V11 · 实验对比</title>
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box}
 :root{--ink:#142d37;--soft:#58717a;--line:#dce7e8;--green:#007568}
@@ -27,8 +27,8 @@ nav{flex-wrap:wrap}nav button{white-space:nowrap} @media(max-width:680px){nav bu
 <body>
 <header><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 14v-3m4 5V7m4 7V9"/></svg><b>Cyber<span>RAG</span></b></div><a href="/">← 返回问答</a></header>
 <main>
-<div class="row"><div><div class="kicker">V10 / 实验记录</div><h1>实验对比</h1></div>
-<nav aria-label="实验视图" hidden><button data-view="faq" aria-pressed="true">单轮 FAQ</button><button data-view="support">证据核验</button><button data-view="adaptive">精简引用</button><button data-view="long">长上下文</button><button data-view="ablation">消融</button><button data-view="multi">多文档</button><button data-view="dialogues">多轮</button><button data-view="states">制度</button><button data-view="profiles">性能</button></nav></div>
+<div class="row"><div><div class="kicker">V11 / 实验记录</div><h1>实验对比</h1></div>
+<nav aria-label="实验视图" hidden><button data-view="faq" aria-pressed="true">单轮 FAQ</button><button data-view="attribution">数值归属</button><button data-view="support">证据核验</button><button data-view="adaptive">精简引用</button><button data-view="long">长上下文</button><button data-view="ablation">消融</button><button data-view="multi">多文档</button><button data-view="dialogues">多轮</button><button data-view="states">制度</button><button data-view="profiles">性能</button></nav></div>
 <div id="status" role="status"><span id="loading">正在读取实验结果…</span><span id="error"></span><button id="retry" hidden>重新加载</button></div>
 <section id="faq" hidden>
 <div class="row"><div><h2 id="scope"></h2><p id="boundary"></p></div><label>题目分组<select id="group"></select></label></div>
@@ -37,6 +37,7 @@ nav{flex-wrap:wrap}nav button{white-space:nowrap} @media(max-width:680px){nav bu
 <p>严格正确：正例须命中来源且答案包含全部要点，负例须不引用。错引率以有引用题为分母，误答率以负例为分母。无正例时引用 F1 不可比；分母为零或缺少观测值显示“—”。</p>
 <p>比例条满格为 100%；耗时条按当前分组中最慢的中位数缩放。耗时包含拒答，另列仅有引用题的中位数。</p></div>
 </section>
+<section id="attribution" hidden><h2>数值归属 · 模型直接生成</h2><p>24 对合成题，每对只换一行地点，原有数字全部保留。对照两种提示词，检验模型能否将数值与地点、日期类型及指标对应。不是网页问答准确率。</p><p>错配：数值在资料中但不属于所问条件。新增：数值未出现。严格正确要求有依据时数值正确、无依据时输出“未知”。格式异常单列且计错。</p></section>
 <section id="support" hidden><h2>证据核验 · 拒答与误拒</h2><p>相同候选证据，比较直接返回、全文属性检查与按分句检查。缺项题要求整题拒答。有依据却不返回证据计为误拒。未拒答不等于答对。</p></section>
 <section id="adaptive" hidden><h2>精简引用 · 配对比较</h2><p>同一问题先做完整检索，再过滤较弱的新增来源。多引与漏引按题计数，可能同时出现。严格正确要求文件集合和关键短语都正确，原文匹配不保证切题。</p></section>
 <section id="long" hidden><h2>长上下文 · 编号定位</h2><p>短输入与长输入使用相同目标，按预设位置分组。只统计实际生成且未截断的记录，严格正确要求整段输出仅含目标编号。此测试不代表跨段推理或通用问答水平。</p><p>下表为首轮。V8 另用新编号先长后短复核，长输入答对 2/3、短输入 1/3；删除目标记录后，长输入仍给出编号。详见报告第 11.2 节。</p></section>
@@ -45,7 +46,7 @@ nav{flex-wrap:wrap}nav button{white-space:nowrap} @media(max-width:680px){nav bu
 <section id="dialogues" hidden><h2>多轮对话</h2><p>终轮命中按目标明确的对话统计，字段与提前引用按待补充轮次统计。全程字段正确按整段对话计数，不等同于终轮命中。</p></section>
 <section id="states" hidden><h2>制度问答</h2><p>两个测试集分别报告。制度题看来源命中与引用 F1，信息不全题看澄清和直接作答，不合并计算准确率。</p></section>
 <section id="profiles" hidden><h2>模型性能</h2><p>独立的小样本运行摘要。加载与作答耗时均以秒计，作答中位数仅统计已作答题。后端和上下文配置不同，不宜归因为模型大小，也不与 FAQ 盲测直接比较。</p></section>
-<footer>各视图来自独立实验，不汇总为总分。V10 为仪表盘版本，参评版本见各视图。</footer>
+<footer>各视图来自独立实验，不汇总为总分。V11 为仪表盘版本，参评版本见各视图。</footer>
 </main>
 <script>
 'use strict';
@@ -110,7 +111,15 @@ function renderFAQ(faq){
   table($('#details'),'', ['模式','严格正确 / 总题','引用命中 / 正例','错引 / 引用','误答 / 负例','拒答率','有引用耗时中位数'],rows.map((r,i)=>[modes[i],count(r.strict,r.n),count(r.correct_id,r.positive),count(r.wrong_id,r.cited),count(r.unsupported_answer,r.n-r.positive),pct(ratio(r.n-r.cited,r.n)),r.cited?ms(r.median_cited_ms):dash]));
 }
 const versions=data=>Object.entries(data).filter(([k])=>k!=='sha256');
-function renderOthers({dialogues,states,profiles,multidoc,long_context:lc,ablation,adaptive,support}){
+function renderOthers({dialogues,states,profiles,multidoc,long_context:lc,ablation,adaptive,support,attribution}){
+  if(attribution){
+    for(const [key,title] of [['all',`${attribution.model} · ${attribution.backend}`],['positive','有目标记录'],['negative','缺目标记录']]){
+      table($('#attribution'),title,['提示','严格正确','数值正确','拒答','错配','新增','格式异常','错误数值率'],[['basic','基础提示'],['bound','条件核对']].map(([id,label])=>{
+        const r=attribution[id][key];
+        return [label,count(r.correct,r.n),r.match,r.refusal,r.misbound,r.novel,r.invalid,pct(ratio(r.misbound+r.novel,r.n))];
+      }));
+    }
+  }else add($('#attribution'),'div','尚无数值归属实验。','box');
   if(support){
     const strategies=[['adaptive','精简基线'],['attributes','全文属性'],['strict','严格核验']];
     for(const [key,title] of [['holdout','新编留出题 · 60 题'],['dev','V9 开发题 · 48 题']]){

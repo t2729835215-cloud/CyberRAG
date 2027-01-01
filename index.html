@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f9fa">
-<title>CyberRAG V10 · 网络安全防御知识问答</title>
+<title>CyberRAG V11 · 网络安全防御知识问答</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#142d37;--soft:#58717a;--line:#dce7e8;--green:#007568;--width:880px}
@@ -50,7 +50,7 @@ header{flex-wrap:wrap}#runtime{margin-left:auto}#dashboard{background:var(--gree
 <body>
 <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 5.5 4.8 9.3 8.5 11 3.7-1.7 8.5-5.5 8.5-11V5.5Z"/><path d="m8.5 11.8 2.3 2.3 4.9-5"/></symbol></svg>
 <div id="app">
-<header><div class="brand"><div class="mark"><svg aria-hidden="true"><use href="#shield"/></svg></div><div>Cyber<span>RAG</span> V10</div><small>防御知识库</small></div>
+<header><div class="brand"><div class="mark"><svg aria-hidden="true"><use href="#shield"/></svg></div><div>Cyber<span>RAG</span> V11</div><small>防御知识库</small></div>
 <span id="runtime">正在读取运行信息…</span><a id="dashboard" href="/dashboard" target="_blank" rel="noopener">实验看板</a></header>
 <nav class="tools" aria-label="会话管理"><button id="new">＋ 新建会话</button><select id="sessions" aria-label="切换会话"></select><button id="rename">改名</button><button id="remove">删除</button>
 <button id="clear">清空对话</button><button id="privacy" aria-haspopup="dialog">仅内存</button></nav>
@@ -78,7 +78,7 @@ header{flex-wrap:wrap}#runtime{margin-left:auto}#dashboard{background:var(--gree
 <section class="wrap" id="thread" role="log" aria-label="问答记录"></section>
 </main>
 <footer><div class="wrap"><div id="filename" hidden><span id="fileCount"></span><button id="toggleNames" aria-controls="names" aria-expanded="true">收起文件名</button><div id="names"></div></div><input type="file" id="file" multiple accept=".txt,.md,.pdf" hidden><form autocomplete="off"><textarea rows="1" aria-label="输入问题" placeholder="输入你的安全防御问题…"></textarea>
-<div class="bar"><button type="button" id="attach" title="一次选择 1–5 份不同名的 TXT、MD 或 PDF，每份 ≤2 MiB，合计 ≤6 MiB，新开独立会话">文档问答</button><select id="strategy" aria-label="文档检索策略" title="严格核验会按规则检查费用、时间等信息，证据不全时拒答；可能误拒或漏判。" hidden><option value="v7">完整检索</option><option value="adaptive">精简引用</option><option value="strict">严格核验</option></select><select id="profile" aria-label="公共知识检索模式" title="标准：70 篇科普重排；快速：跳过重排；扩展库：95 篇科普重排；校园库：扩展库加 37 篇校园安全资料"><option value="standard">标准 · 70 篇</option><option value="fast">快速 · 70 篇</option><option value="expanded">扩展 · 95 篇</option><option value="campus">校园 · 132 篇</option></select><span id="count">新对话</span><span class="keys">Enter 发送 · Shift + Enter 换行</span><button id="send" disabled aria-label="发送问题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" stroke-width="2.3"/></svg></button></div></form>
+<div class="bar"><button type="button" id="attach" title="一次选择 1–5 份不同名的 TXT、MD 或 PDF，每份 ≤2 MiB，合计 ≤6 MiB，新开独立会话">文档问答</button><select id="strategy" aria-label="文档检索策略" title="严格核验会按规则检查费用、时间等信息，证据不全时拒答；可能误拒或漏判。" hidden><option value="v7">完整检索</option><option value="adaptive">精简引用</option><option value="strict">严格核验</option></select><select id="profile" aria-label="公共知识检索模式" title="标准：70 篇科普重排；快速：跳过重排；扩展库：95 篇科普重排；校园库：扩展库加 37 篇校园安全与 8 篇公开资料"><option value="standard">标准 · 70 篇</option><option value="fast">快速 · 70 篇</option><option value="expanded">扩展 · 95 篇</option><option value="campus">校园 · 140 篇</option></select><span id="count">新对话</span><span class="keys">Enter 发送 · Shift + Enter 换行</span><button id="send" disabled aria-label="发送问题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" stroke-width="2.3"/></svg></button></div></form>
 <p>TXT / MD / PDF · 1–5 份，文件名不重复，每份 ≤ 2 MiB，合计 ≤ 6 MiB。选文件新开会话，仅内存使用。请勿输入密码或密钥。</p></div></footer>
 </div>
 <script>
@@ -190,7 +190,10 @@ function render({answer,sources,mode,suggestions}){
       const page=s.page??s.page_number;
       const location=[s.source||s.filename||current.doc.name,s.location,page!=null?`第 ${page} 页`:'',line!=null?`第 ${line}${end!=null&&end!==line?'–'+end:''} 行`:''].filter(Boolean);
       credit.append([...new Set(location)].join(' · '),score);
-    }else credit.append(sourceLabel(s.source),score);
+    }else{
+      credit.append(sourceLabel(s.source),score);
+      if(s.publisher&&s.original_title)credit.append(node('div','',`${s.publisher} · ${s.original_title}`));
+    }
     item.append(node('summary','',`[${i+1}] ${s.title||'参考资料'}`),node('p','',s.text),credit);
     box.append(item);
     return item;

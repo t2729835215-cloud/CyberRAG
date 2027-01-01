@@ -11,7 +11,7 @@ from indexer import ROOT
 
 def main():
     client=TestClient(app)
-    for profile,count in [('fast',50),('standard',50),('expanded',75),('campus',112)]:
+    for profile,count in [('fast',50),('standard',50),('expanded',75),('campus',120)]:
         if profile in ('expanded','campus') and not client.get('/runtime').json()['reranker']:
             continue
         cards=client.get('/library',params={'profile':profile}).json()
@@ -69,8 +69,8 @@ def main():
                 finally:
                     proc.terminate()
                     proc.wait(timeout=8)
-            pages=[('1400,950','demo-v10.png','/'),('390,844','demo-v10-narrow.png','/_narrow_preview'),
-                   ('1440,1080','dashboard-v10.png','/dashboard#support')]
+            pages=[('1400,950','demo-v11.png','/'),('390,844','demo-v11-narrow.png','/_narrow_preview'),
+                   ('1440,1080','dashboard-v11.png','/dashboard#attribution')]
             for size,output,route in pages:
                 with TemporaryDirectory(ignore_cleanup_errors=True) as folder:
                     subprocess.run([str(chrome),'--headless','--disable-gpu','--disable-extensions','--no-first-run','--user-data-dir='+folder,'--window-size='+size,'--virtual-time-budget=3000','--screenshot='+str(ROOT/output),url+route],check=True,timeout=25)
